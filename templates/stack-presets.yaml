@@ -1,0 +1,77 @@
+# Starting points for solutions-architect, keyed by "kind of software" from
+# discovery. These are a STARTING POINT ONLY — solutions-architect must
+# verify current major versions and maintenance status via WebSearch before
+# recommending anything here. This file will go stale; do not trust it
+# blindly, and update it if you find an entry is clearly out of date.
+
+web-fullstack:
+  primary:
+    language: TypeScript
+    frontend_framework: React (via Vite)
+    backend_framework: Node.js / Express
+    database: PostgreSQL
+    hosting: Render or Fly.io (small team), AWS/GCP (larger team / enterprise constraints)
+  alternative:
+    language: TypeScript
+    frontend_framework: Next.js (App Router)
+    backend_framework: Next.js API routes / server actions
+    database: PostgreSQL
+    hosting: Vercel
+  notes: >
+    Prefer separate frontend/backend (primary) when the API needs to serve
+    non-web clients too (mobile app, third-party integrations). Prefer
+    Next.js (alternative) for a single deployable when it's web-only.
+
+frontend-only:
+  primary:
+    language: TypeScript
+    framework: React (via Vite)
+    hosting: Netlify or Vercel (static/SPA)
+  alternative:
+    language: TypeScript
+    framework: SvelteKit
+  notes: >
+    No backend implied — pair with a headless CMS or existing API if the
+    project needs dynamic data.
+
+backend-only:
+  primary:
+    language: TypeScript or Python (match team's existing skills if stated)
+    framework: Express (Node) or FastAPI (Python)
+    database: PostgreSQL
+    hosting: Render, Fly.io, or Railway (small team); AWS/GCP for enterprise
+  alternative:
+    language: Go
+    framework: net/http + chi, or Fiber
+  notes: >
+    Language-agnostic by design — this is the layer most driven by team
+    familiarity and existing constraints; don't override a stated
+    preference lightly.
+
+mobile:
+  primary:
+    framework: React Native (via Expo)
+    language: TypeScript
+    backend: reuse project's existing backend stack, or Firebase for
+      solo/small projects needing less backend work
+  alternative:
+    framework: native (Swift/SwiftUI on iOS, Kotlin/Jetpack Compose on
+      Android)
+  notes: >
+    Recommend native (alternative) only when the project has
+    platform-specific requirements (deep OS integration, max performance)
+    that justify maintaining two codebases — otherwise cross-platform wins
+    for team size and timeline reasons in almost all early-stage cases.
+
+cli:
+  primary:
+    language: Go
+    packaging: single static binary, released via GoReleaser
+  alternative:
+    language: TypeScript (Node) or Python
+    packaging: npm package or pip package
+  notes: >
+    Go wins when distribution simplicity (single binary, no runtime
+    dependency) matters. Node/Python alternative wins when the team is
+    already fluent in that ecosystem and distribution simplicity matters
+    less than shipping speed.

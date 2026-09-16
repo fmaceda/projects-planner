@@ -1,0 +1,6 @@
+# Generated project artifacts — this tool's own repo shouldn't track its output
+/output/*
+!/output/.gitkeep
+
+# Claude Code runtime state — not part of the toolkit
+/.claude/scheduled_tasks.lock
