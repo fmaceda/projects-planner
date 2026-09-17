@@ -7,11 +7,16 @@ stack recommendation, and — optionally — a scaffolded starter repo. This rep
 
 ## Workflow
 
-Entry point: `/new-project`.
+Entry point: `/new-project`. Works from either direction: a rough idea
+(default), or a tech stack the user already wants to build with (stack
+first — see `idea-generator` below).
 
 ```
 /new-project
    │
+   ▼
+idea-generator ────────► (only if the user started from a stack, not an
+   │                      idea) 2-3 stack-fit concepts, user picks one
    ▼
 discovery ─────────────► confirmed discovery summary (user must confirm)
    │
@@ -33,6 +38,18 @@ prd-writer   feature-planner                │  (run in parallel — both only
 
 Each stage shows its output to the user and lets them request changes before
 the pipeline moves on. Nothing runs silently end-to-end.
+
+## Starting from a stack instead of an idea
+
+Some users know how they want to build something before they know what to
+build. If the user opens `/new-project` by stating a tech stack with no
+real concept yet, run `idea-generator` first: it proposes 2-3 concrete
+concepts tailored to that stack's actual strengths, the user picks one (or
+mixes/asks for another batch), and the pick becomes the seed pitch fed into
+`discovery`. This does not replace or shortcut discovery — it only removes
+the "what should I even build" step. `discovery` still runs its full
+interview and confirmation, and `stack-advisor` still runs afterward, just
+in validate mode since the stack is already decided.
 
 ## Hard gate: discovery must complete and be confirmed first
 
@@ -63,6 +80,7 @@ copied out (or `git init`'d themselves) once reviewed, not committed here.
 
 | Skill | Delegates to | Fires when |
 |---|---|---|
+| `idea-generator` | `idea-generator` agent | Start of `/new-project`, only if the user opens with a stack and no concept yet |
 | `discovery` | `product-owner` agent | Start of `/new-project`, or any "I have an idea for..." conversation |
 | `stack-advisor` | `solutions-architect` agent | After discovery is confirmed |
 | `prd-writer` | `technical-writer` agent | After stack is confirmed |
@@ -72,6 +90,10 @@ copied out (or `git init`'d themselves) once reviewed, not committed here.
 
 Subagents are intentionally narrow:
 
+- **idea-generator** — proposes stack-fit app concepts when the user starts
+  from a stack instead of an idea. No file access; hands back the user's
+  picked concept as a seed pitch for discovery, and never validates or
+  adjusts the stack itself.
 - **product-owner** — runs the discovery interview. No file access; hands
   back structured notes to the orchestrator.
 - **solutions-architect** — recommends/validates the tech stack, always with

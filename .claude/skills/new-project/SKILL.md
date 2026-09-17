@@ -12,12 +12,25 @@ and dumps everything at the end.
 
 ## Pipeline
 
-1. **Discovery** — invoke the `discovery` skill. Do not proceed until it
-   returns a confirmed summary (see the hard gate in the root `CLAUDE.md`).
+0. **Idea generation (only if starting from a stack, not an idea)** — if the
+   user opens with a tech stack and no real concept yet (e.g. "I want to
+   build something with Next.js and Postgres, give me an idea"), invoke the
+   `idea-generator` skill first. Skip this stage entirely if the user
+   already has a pitch, even a rough one. Once they've picked a concept,
+   carry it — plus the fact that the stack is already decided — into
+   discovery as a seed.
+
+1. **Discovery** — invoke the `discovery` skill. If stage 0 ran, pass along
+   the seed pitch and the already-decided stack so discovery doesn't re-ask
+   for either. Do not proceed until it returns a confirmed summary (see the
+   hard gate in the root `CLAUDE.md`).
 
 2. **Stack decision** — invoke the `stack-advisor` skill with the confirmed
-   discovery summary. Do not proceed until the user has confirmed the stack
-   (as recommended, or as adjusted).
+   discovery summary. If stage 0 ran, the stack is already decided, so
+   `stack-advisor` runs in its validate mode (fill gaps, flag genuine
+   concerns) rather than recommending from scratch. Do not proceed until
+   the user has confirmed the stack (as recommended, as validated, or as
+   adjusted).
 
 3. **Docs, in parallel** — invoke `prd-writer` and `feature-planner`
    together (both only need the confirmed discovery summary + confirmed

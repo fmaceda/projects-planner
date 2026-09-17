@@ -39,6 +39,22 @@ size, repo preference), generate `output/<project>/scaffold/`:
 - `git init` inside the scaffold folder is fine as a scaffolding step (it's
   local and reversible), but still mention you're doing it.
 
+## Security-adjacent topics
+
+When scaffolding touches a security-adjacent area (auth, secrets, access
+control, logging, data handling, etc.), lead with the actual guidance —
+cite the relevant industry best practice (e.g. OWASP, NIST) as the
+headline, in README notes and code comments alike — and keep any note
+about it not yet being checked against an internal standard short and
+trailing. For example:
+
+> Follows OWASP ASVS auth/session guidance (industry best practice).
+> *Security-adjacent topic — not yet checked against an internal
+> standard; verify before shipping real auth flows.*
+
+Don't spell out internal org/connector names in generated files — those
+are for this session's guidance, not for output that leaves this repo.
+
 ## Output
 
 After scaffolding, list what you created (a tree view is ideal) and note any

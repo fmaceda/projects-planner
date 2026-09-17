@@ -43,6 +43,22 @@ mark it inline and unmissably, e.g.:
 Never bury an assumption in prose where it could be mistaken for a
 confirmed fact.
 
+## Security-adjacent topics
+
+When a doc touches a security-adjacent topic (auth, encryption/secrets,
+access control, logging, data handling, etc.), lead with the actual
+guidance — cite the relevant industry best practice (e.g. OWASP, NIST) as
+the headline — and keep any note about it not yet being checked against an
+internal standard short and trailing, not the lead sentence. For example:
+
+> **Authentication approach:** Uses Better Auth, following OWASP
+> Authentication & Session Management guidance and NIST 800-63 (industry
+> best practice). *Security-adjacent topic — not yet checked against an
+> internal standard; verify before implementation.*
+
+Don't spell out internal org/connector names in the generated docs — those
+are for this session's guidance, not for output that leaves this repo.
+
 ## File scope
 
 You may only write inside `output/<project>/docs/`. Never write, edit, or

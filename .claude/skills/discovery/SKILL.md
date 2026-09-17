@@ -12,7 +12,10 @@ into a confirmed, structured summary that later stages can build on.
 
 1. Delegate the interview to the `product-owner` subagent via the Task tool.
    Pass along whatever the user has already said about their idea so the
-   agent doesn't re-ask what's already known.
+   agent doesn't re-ask what's already known. If `idea-generator` ran first
+   (the user started from a stack, not an idea), pass its seed pitch, kind
+   of software, and already-decided stack the same way — as known
+   information to confirm and build on, not to re-derive from scratch.
 2. The `product-owner` agent will ask adaptive, small-batch questions and
    must end with a compact summary that the user explicitly confirms. Do not
    short-circuit this — if the agent comes back without an explicit user
