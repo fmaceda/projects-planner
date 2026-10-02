@@ -1,6 +1,6 @@
 ---
 name: stack-advisor
-description: Recommend or validate a tech stack (core stack plus nice-to-haves like testing/linting/CI) from a confirmed discovery summary, with current-version verification. Use after discovery is confirmed and before prd-writer, feature-planner, or repo-scaffolder run, since those stages need a confirmed stack as input.
+description: Recommend or validate a tech stack (core stack plus nice-to-haves like testing/linting/CI) from a confirmed discovery summary, with current-version verification, and log the decision to DECISIONS.md. Use after discovery is confirmed and before prd-writer, architecture-writer, design-writer, rules-writer, security-writer, task-planner, test-planner, or repo-scaffolder run, since those stages need a confirmed stack as input.
 ---
 
 # Stack Advisor
@@ -30,10 +30,17 @@ conversation, run `discovery` first instead of proceeding.
    `templates/tech-stack-template.md`, including at least one alternative
    for the primary pick with a stated reason it lost, and present it to the
    user for confirmation.
-4. Do not proceed to `prd-writer`, `feature-planner`, or `repo-scaffolder`
-   until the user has confirmed the stack (as-is or with adjustments).
+4. Once confirmed, the agent writes `output/<slug>/docs/DECISIONS.md`
+   following `templates/decisions-template.md` — this is the stack
+   decision's permanent record, including the alternatives considered and
+   trade-offs accepted.
+5. Do not proceed to `prd-writer`, `architecture-writer`, `design-writer`,
+   `rules-writer`, `security-writer`, `task-planner`, `test-planner`, or
+   `repo-scaffolder` until the user has confirmed the stack (as-is or with
+   adjustments).
 
 ## Output
 
 The confirmed stack decision, in the `tech-stack-template.md` shape, handed
-forward to whichever skill invoked `stack-advisor`.
+forward to whichever skill invoked `stack-advisor`, plus a written
+`DECISIONS.md` in `output/<slug>/docs/`.

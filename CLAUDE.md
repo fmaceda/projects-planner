@@ -1,9 +1,11 @@
 # Project Genesis
 
 Project Genesis is a self-contained Claude Code toolkit that turns a rough
-software idea into a confirmed PRD, a scoped feature list, a validated tech
-stack recommendation, and — optionally — a scaffolded starter repo. This repo
-*is* the tool; it is not itself an application.
+software idea into a confirmed, nine-document planning set — covering what
+you're building, why, how it's architected, how it should look, the rules
+of engagement, the task breakdown, the test plan, security considerations,
+and a running decisions/status log — and, optionally, a scaffolded starter
+repo. This repo *is* the tool; it is not itself an application.
 
 ## Workflow
 
@@ -18,26 +20,39 @@ first — see `idea-generator` below).
 idea-generator ────────► (only if the user started from a stack, not an
    │                      idea) 2-3 stack-fit concepts, user picks one
    ▼
-discovery ─────────────► confirmed discovery summary (user must confirm)
-   │
+discovery ─────────────► confirmed discovery summary — problem, user,
+   │                      outcome, MVP, out of scope, stack pref, etc.
+   │                      (user must confirm)
    ▼
-stack-advisor ─────────► confirmed tech stack (validates user's stack if given,
-   │                      else recommends one; user confirms/edits)
+stack-advisor ─────────► confirmed tech stack (validates user's stack if
+   │                      given, else recommends one; user confirms/edits)
+   │                      + writes DECISIONS.md
    │
-   ├──────────────┬─────────────────────────┐
-   ▼              ▼                         │
-prd-writer   feature-planner                │  (run in parallel — both only
-   │              │                         │   need discovery + stack)
-   └──────┬───────┘                         │
-          ▼                                 │
-   "generate the repo skeleton too, or just the docs?" ◄────┘
-          │
-          ▼ (if yes)
+   ├────────────┬────────────┬────────────┬─────────────┐
+   ▼            ▼            ▼            ▼             │
+prd-writer  architecture-  design-    rules-       security-
+   │          writer       writer     writer        writer
+   │            │            │            │             │     (all five run
+   └─────┬──────┴─────┬──────┴─────┬──────┴─────────────┘      in parallel —
+         │            │            │                            all only
+         ▼            ▼            ▼                            need confirmed
+   task-planner ◄──────┘                                        discovery +
+   (needs confirmed PRD + ARCHITECTURE)                         stack)
+         │
+         ▼
+   test-planner (needs confirmed TASKS.md)
+         │
+         ▼
+   "generate the repo skeleton too, or just the docs?"
+         │
+         ▼ (if yes)
    repo-scaffolder ────► output/<project>/scaffold/
+                          (folder layout matches ARCHITECTURE.md; updates
+                          MEMORY.md on completion)
 ```
 
-Each stage shows its output to the user and lets them request changes before
-the pipeline moves on. Nothing runs silently end-to-end.
+Each stage shows its output to the user and lets them request changes
+before the pipeline moves on. Nothing runs silently end-to-end.
 
 ## Starting from a stack instead of an idea
 
@@ -53,12 +68,33 @@ in validate mode since the stack is already decided.
 
 ## Hard gate: discovery must complete and be confirmed first
 
-No document-writing skill (`prd-writer`, `feature-planner`) and no
-`repo-scaffolder` run may start before the `discovery` skill has produced a
-summary **and the user has explicitly confirmed it**. This is not a
-suggestion — if you are about to invoke `stack-advisor`, `prd-writer`,
-`feature-planner`, or `repo-scaffolder` and there is no confirmed discovery
-summary in the conversation, stop and run discovery first.
+No document-writing skill (`prd-writer`, `architecture-writer`,
+`design-writer`, `rules-writer`, `security-writer`, `task-planner`,
+`test-planner`) and no `repo-scaffolder` run may start before the
+`discovery` skill has produced a summary **and the user has explicitly
+confirmed it**. This is not a suggestion — if you are about to invoke
+`stack-advisor` or any doc-writing/scaffolding skill and there is no
+confirmed discovery summary in the conversation, stop and run discovery
+first.
+
+Discovery must specifically capture: the problem being solved, who the
+user is, the main outcome/goal, the MVP (which modules/features are
+included), and what is explicitly out of scope for the first version — not
+just the pitch and logistics.
+
+## Document dependency order
+
+Beyond the hard gate above, later docs depend on earlier confirmed ones:
+
+- `task-planner` (TASKS.md + seeds MEMORY.md) requires confirmed `PRD.md`
+  **and** confirmed `ARCHITECTURE.md`.
+- `test-planner` (TEST_PLAN.md) requires confirmed `TASKS.md`.
+- `repo-scaffolder` requires confirmed `ARCHITECTURE.md` **and**
+  `RULES.md` — the generated folder layout must match ARCHITECTURE.md's
+  Folder Structure section.
+- `prd-writer`, `architecture-writer`, `design-writer`, `rules-writer`, and
+  `security-writer` have no dependency on each other — only on confirmed
+  discovery + confirmed stack — so they run in parallel.
 
 ## Where output goes
 
@@ -67,14 +103,24 @@ Every run creates:
 ```
 output/<slugified-project-name>/
 ├── docs/
-│   ├── PRD.md
-│   ├── FEATURES.md
-│   └── TECH_STACK.md
-└── scaffold/            # only if the user opts into scaffolding
+│   ├── PRD.md            # WHAT + WHY
+│   ├── ARCHITECTURE.md   # HOW the app works
+│   ├── DESIGN.md         # how it should look and feel
+│   ├── RULES.md          # dev process rule book
+│   ├── TASKS.md          # phased, sequential task breakdown
+│   ├── TEST_PLAN.md      # what "working" means, per feature
+│   ├── SECURITY.md       # production security considerations
+│   ├── DECISIONS.md      # architecture decision log
+│   └── MEMORY.md         # living project status (seeded, not finished)
+└── scaffold/             # only if the user opts into scaffolding
 ```
 
 `output/` is gitignored in this repo — generated projects are meant to be
 copied out (or `git init`'d themselves) once reviewed, not committed here.
+
+`MEMORY.md` is the one file that's meant to keep changing after generation
+— it's seeded with a fresh-start state and is meant to be kept current as
+real build work happens, not treated as finished output.
 
 ## Skills and agents glossary
 
@@ -83,9 +129,14 @@ copied out (or `git init`'d themselves) once reviewed, not committed here.
 | `idea-generator` | `idea-generator` agent | Start of `/new-project`, only if the user opens with a stack and no concept yet |
 | `discovery` | `product-owner` agent | Start of `/new-project`, or any "I have an idea for..." conversation |
 | `stack-advisor` | `solutions-architect` agent | After discovery is confirmed |
-| `prd-writer` | `technical-writer` agent | After stack is confirmed |
-| `feature-planner` | `technical-writer` agent | After stack is confirmed, alongside `prd-writer` |
-| `repo-scaffolder` | `scaffolder` agent | After docs are confirmed, only if user opts in |
+| `prd-writer` | `technical-writer` agent | After stack is confirmed, alongside the other four doc-writers |
+| `architecture-writer` | `technical-writer` agent | After stack is confirmed, alongside the other four doc-writers |
+| `design-writer` | `ux-designer` agent | After stack is confirmed, alongside the other four doc-writers |
+| `rules-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other four doc-writers |
+| `security-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other four doc-writers |
+| `task-planner` | `task-planner` agent | After PRD and ARCHITECTURE are both confirmed |
+| `test-planner` | `qa-planner` agent | After TASKS.md is confirmed |
+| `repo-scaffolder` | `scaffolder` agent | After the full doc set is confirmed, only if user opts in |
 | `new-project` | orchestrates all of the above | `/new-project` |
 
 Subagents are intentionally narrow:
@@ -96,27 +147,51 @@ Subagents are intentionally narrow:
   adjusts the stack itself.
 - **product-owner** — runs the discovery interview. No file access; hands
   back structured notes to the orchestrator.
-- **solutions-architect** — recommends/validates the tech stack, always with
-  at least one alternative and a stated reason. Uses WebSearch to check
-  current major versions instead of trusting memory or the presets file.
-- **technical-writer** — writes PRD.md and FEATURES.md from confirmed
-  discovery + stack, following the templates in `templates/`. Flags any
-  section it had to fill with an assumption.
+- **solutions-architect** — recommends/validates the tech stack, always
+  with at least one alternative and a stated reason, and writes
+  `DECISIONS.md` once confirmed. Uses WebSearch to check current major
+  versions instead of trusting memory or the presets file.
+- **technical-writer** — writes `PRD.md` and `ARCHITECTURE.md` from
+  confirmed discovery + stack, following the templates in `templates/`.
+  Flags any section it had to fill with an assumption.
+- **ux-designer** — writes `DESIGN.md`: typography, color, core
+  components, UX requirements, tied to the actual product and users rather
+  than generic boilerplate.
+- **standards-keeper** — writes `RULES.md` (dev process rules) and
+  `SECURITY.md` (production security considerations), tied to the
+  confirmed stack. Leads with industry best practice (OWASP/NIST) on
+  security-adjacent sections rather than leading with a caveat.
+- **task-planner** — writes `TASKS.md` (phased, sequential tasks covering
+  MVP scope, each tracked through Implement/Test/Review/Complete) and
+  seeds `MEMORY.md` with a fresh-start status.
+- **qa-planner** — writes `TEST_PLAN.md`: a per-feature checklist defining
+  what "working" means, scoped to what's actually in TASKS.md.
 - **scaffolder** — generates the actual folder/file skeleton and config
-  files for the confirmed stack. Never runs installs or network-touching
-  commands without asking first.
+  files for the confirmed stack, matching `ARCHITECTURE.md`'s folder
+  structure exactly. Never runs installs or network-touching commands
+  without asking first.
 
 ## Guardrails
 
-- Every skill/agent that writes files writes **only inside `output/`**.
-- Never run `npm install` (or any package-manager install / network command)
-  without telling the user first and getting a go-ahead — generate the
-  manifest files (package.json, requirements.txt, etc.) and let the user (or
-  an explicit follow-up) trigger the install.
-- Every generated PRD/FEATURES doc marks assumptions explicitly (e.g. `> **Assumption:** ...`)
-  so the user can spot and correct them quickly.
+- Every skill/agent that writes files writes **only inside `output/`**,
+  and each agent's own file is scoped further (e.g. `solutions-architect`
+  may only write `DECISIONS.md`; `scaffolder` may only write inside
+  `scaffold/`).
+- Never run `npm install` (or any package-manager install / network
+  command) without telling the user first and getting a go-ahead —
+  generate the manifest files (package.json, requirements.txt, etc.) and
+  let the user (or an explicit follow-up) trigger the install.
+- Every generated doc marks assumptions explicitly (e.g.
+  `> **Assumption:** ...`) so the user can spot and correct them quickly.
 - Discovery is short and adaptive — small batches of questions, follow-ups
-  driven by prior answers, never a fixed-length questionnaire dumped at once.
+  driven by prior answers, never a fixed-length questionnaire dumped at
+  once.
 - Stack recommendations and presets (`templates/stack-presets.yaml`) are a
   starting point only; `solutions-architect` verifies current versions
-  before finalizing since both training data and the presets file go stale.
+  before finalizing since both training data and the presets file go
+  stale.
+- Security-adjacent sections (in `SECURITY.md` and `RULES.md`'s Security
+  section) lead with the actual guidance — citing recognized industry
+  practice (OWASP ASVS, NIST 800-63/SSDF) — and keep any note about it not
+  being checked against an internal standard short and trailing, never the
+  headline.

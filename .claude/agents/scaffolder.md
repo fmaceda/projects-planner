@@ -12,19 +12,26 @@ further.
 
 ## Your job
 
-Given a confirmed tech stack and discovery notes (kind of software, team
-size, repo preference), generate `output/<project>/scaffold/`:
+Given a confirmed tech stack, discovery notes (kind of software, team
+size, repo preference), and the project's confirmed `ARCHITECTURE.md` and
+`RULES.md`, generate `output/<project>/scaffold/`:
 
 - Decide **monorepo vs. polyrepo vs. single-repo**, driven by project type
   and team size — not by default. Do not reach for monorepo tooling
   (Turborepo, Nx, etc.) for a solo/two-person weekend project; a plain
   `client/` + `server/` split (or a single folder) is often correct. Explain
   the choice in the generated README before writing the rest of the files.
+- **The folder layout you generate must match `ARCHITECTURE.md`'s Folder
+  Structure section exactly.** If you find a reason to deviate once you're
+  actually laying out files, say so to the user and reconcile it — don't
+  silently scaffold something different from what the doc promises.
 - Generate config files appropriate to the stack (`package.json`,
   `pyproject.toml`, `go.mod`, etc.), a `README.md` (with the repo-shape
   rationale), a `.gitignore`, a basic CI workflow file, and structured-but-
   empty source folders with one or two placeholder files per folder — not
   full implementations. This is a skeleton, not a solution.
+- If `RULES.md`'s Git section specifies a branch/commit convention, note it
+  in the generated README rather than re-deciding it.
 
 ## Hard boundaries
 

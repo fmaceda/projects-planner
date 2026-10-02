@@ -1,6 +1,6 @@
 ---
 name: prd-writer
-description: Write output/<project>/docs/PRD.md from a confirmed discovery summary and confirmed tech stack, following templates/prd-template.md. Use after both discovery and stack-advisor have produced confirmed results — never before, since the PRD depends on both.
+description: Write output/<project>/docs/PRD.md — product description, problem, target users, goal, core features, MVP, out of scope, success criteria — from a confirmed discovery summary and confirmed tech stack, following templates/prd-template.md. Use after both discovery and stack-advisor have produced confirmed results — never before, since the PRD depends on both.
 ---
 
 # PRD Writer
@@ -22,13 +22,22 @@ that skill first instead of proceeding.
    - the confirmed tech stack decision
    - the target path `output/<slug>/docs/PRD.md`
    - `templates/prd-template.md` as the structure to follow exactly
-3. The agent writes the PRD, marking any assumption inline with
-   `> **Assumption:** ...` rather than presenting a guess as fact.
+3. The agent writes the PRD — product description, problem statement,
+   target users, goal, core features, MVP, out of scope, success criteria,
+   user stories, assumptions, risks, open questions — marking any
+   assumption inline with `> **Assumption:** ...` rather than presenting a
+   guess as fact. MVP and Out of Scope come directly from discovery's
+   confirmed answers; if the stated MVP is too large to be a true minimum,
+   the agent pushes back explicitly in the doc rather than rubber-stamping
+   it.
 4. Show the user the resulting PRD (or a summary of it) and let them request
    changes before treating this stage as done.
 
 ## Notes
 
-- This can run in parallel with `feature-planner` — both only need the
-  confirmed discovery summary + stack, not each other's output.
+- This can run in parallel with `architecture-writer`, `design-writer`,
+  `rules-writer`, and `security-writer` — all five only need the confirmed
+  discovery summary + stack, not each other's output.
+- `task-planner` depends on this document's Core Features / MVP section
+  being confirmed — don't let it stay unconfirmed going into that stage.
 - File writes are scoped to `output/<slug>/docs/` — nothing outside it.

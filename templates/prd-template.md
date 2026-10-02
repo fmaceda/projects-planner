@@ -1,13 +1,13 @@
 <!--
   PRD template for Project Genesis.
-  Fill every section. Mark any section filled without a real answer from
-  discovery with an inline "> **Assumption:** ..." blockquote — do not
-  silently guess.
+  Defines WHAT is being built and WHY. Fill every section. Mark any section
+  filled without a real answer from discovery with an inline
+  "> **Assumption:** ..." blockquote — do not silently guess.
 -->
 
 # Product Requirements Document — {{Project Name}}
 
-## Overview
+## Product Description
 
 <!-- One paragraph: what this is, who it's for, and why it's being built. -->
 
@@ -19,24 +19,41 @@
 
 <!-- Who uses this. Be specific — roles, not just "users." -->
 
-## Goals
+## Goal
 
-<!-- What this project must achieve to be considered successful. -->
+<!-- The single main outcome this project must achieve to be considered
+     successful. One to two sentences, not a list — if there isn't one
+     clear goal, that's worth surfacing to the user rather than papering
+     over with several. -->
 
-## Non-Goals
+## Core Features
 
-<!-- What this project explicitly will NOT try to do, at least for now.
-     Useful for heading off scope creep later. -->
+<!-- The features that make up the product's actual value, independent of
+     MVP/future sequencing — what the thing does. One line each. -->
+
+## MVP
+
+<!-- The minimum set of the above features (plus any modules they depend
+     on) that makes the product usable and testable end-to-end. If the
+     user's stated idea of "MVP" is actually too large, push back
+     explicitly here rather than rubber-stamping a bloated MVP. This
+     section feeds TASKS.md's phase breakdown directly. -->
+
+## Out of Scope
+
+<!-- What this version explicitly will NOT include — not just "future
+     ideas" but anything the user floated that got deliberately cut from
+     v1, with a one-line reason. Heads off scope creep and re-litigation
+     later. -->
+
+## Success Criteria
+
+<!-- How will you know this worked? Concrete, measurable where possible. -->
 
 ## User Stories / Use Cases
 
 <!-- "As a <user>, I want <capability>, so that <benefit>." One per
-     significant capability. Reference FEATURES.md rather than duplicating
-     detail. -->
-
-## Success Metrics
-
-<!-- How will you know this worked? Concrete, measurable where possible. -->
+     significant capability in Core Features. -->
 
 ## Assumptions
 

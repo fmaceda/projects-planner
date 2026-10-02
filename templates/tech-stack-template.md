@@ -4,6 +4,12 @@
   stated reason the primary wins for THIS project's constraints. Versions
   must be verified current (WebSearch), not assumed from training data or
   copied blindly from stack-presets.yaml.
+
+  This shape is used to present the recommendation to the user for
+  confirmation in-conversation. It is not written to disk as its own file
+  — once confirmed, the stack decision is restated in ARCHITECTURE.md's
+  Technologies section, and the decision + alternatives are logged in
+  DECISIONS.md.
 -->
 
 # Tech Stack — {{Project Name}}
