@@ -16,7 +16,8 @@
 
 <!-- What must be true before starting a task: task is in TASKS.md and
      understood, relevant section of ARCHITECTURE.md/DESIGN.md checked,
-     no undocumented scope added mid-task. -->
+     no undocumented scope added mid-task, BEST_PRACTICES.md consulted for
+     the layers the task touches. -->
 
 ## UI
 

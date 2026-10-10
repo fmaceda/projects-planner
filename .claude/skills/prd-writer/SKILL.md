@@ -36,7 +36,7 @@ that skill first instead of proceeding.
 ## Notes
 
 - This can run in parallel with `architecture-writer`, `design-writer`,
-  `rules-writer`, and `security-writer` — all five only need the confirmed
+  `rules-writer`, `security-writer`, and `best-practices-writer` — all six only need the confirmed
   discovery summary + stack, not each other's output.
 - `task-planner` depends on this document's Core Features / MVP section
   being confirmed — don't let it stay unconfirmed going into that stage.

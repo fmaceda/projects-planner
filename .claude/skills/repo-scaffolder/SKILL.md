@@ -1,52 +1,72 @@
 ---
 name: repo-scaffolder
-description: Generate the actual starter repo skeleton at output/<project>/scaffold/ — folder layout, config manifests, README, .gitignore, basic CI, and placeholder source files — from a confirmed tech stack, confirmed ARCHITECTURE.md/RULES.md, and discovery notes on team size/repo preference. Use only after the full doc set has been confirmed, and only if the user has opted into scaffolding (it's optional, not automatic).
+description: Generate the actual starter project directly in output/<project>/ (alongside docs/) — source folder layout, config manifests, README, .gitignore, basic CI, placeholder source files, plus the project's own Claude Code setup (CLAUDE.md, .claude/agents, .claude/skills for next-tasks, validate-task, ask-stakeholder) — from a confirmed tech stack, confirmed ARCHITECTURE.md/RULES.md/BEST_PRACTICES.md, and discovery notes on team size/repo preference. Use only after the full doc set has been confirmed, and only if the user has opted into scaffolding (it's optional, not automatic).
 ---
 
 # Repo Scaffolder
 
-Produces the actual starter repo skeleton, not just docs.
+Produces the actual starter project, not just docs — in the same folder as
+the docs, so the planning set is part of the project. It also ships the
+project's own Claude Code configuration so work can continue from the docs.
 
 ## Precondition
 
-Requires a **confirmed** tech stack, a **confirmed** `ARCHITECTURE.md` and
-`RULES.md`, and confirmed discovery notes (team size, repo-shape
-preference, kind of software). This normally runs after every doc-writing
-stage has completed and the user has explicitly opted in ("generate the
-repo skeleton now too, or just the docs?" — see `new-project`). Do not run
-this unprompted.
+Requires a **confirmed** tech stack, a **confirmed** `ARCHITECTURE.md`,
+`RULES.md`, and `BEST_PRACTICES.md`, and confirmed discovery notes (team
+size, repo-shape preference, kind of software). This normally runs after
+every doc-writing stage has completed and the user has explicitly opted in
+("generate the repo skeleton now too, or just the docs?" — see
+`new-project`). Do not run this unprompted.
 
 ## What to do
 
-1. Delegate to the `scaffolder` subagent via the Task tool, passing:
+1. Read the Claude config templates under `templates/project-claude/`
+   (`CLAUDE.template.md`, `agents/*.md`, `skills/*/SKILL.md`) so their content
+   can be handed to the agent.
+2. Delegate to the `scaffolder` subagent via the Task tool, passing:
    - the confirmed tech stack
    - the confirmed `ARCHITECTURE.md` (folder structure and architectural
-     rules) and `RULES.md` (especially its Git section)
+     rules), `RULES.md` (especially its Git section), and
+     `BEST_PRACTICES.md`
+   - the confirmed PRD summary (for CLAUDE.md's product line)
    - discovery notes on kind of software, team size, and repo-shape
      preference
-   - the target path `output/<slug>/scaffold/`
-2. The agent decides monorepo vs. polyrepo vs. single-repo based on project
+   - the target path `output/<slug>/` — **the project root itself, not a
+     `scaffold/` subfolder**; `output/<slug>/docs/` already exists there and
+     must not be touched
+   - the Claude config templates from step 1
+3. The agent decides monorepo vs. polyrepo vs. single-repo based on project
    type and team size (not a default), and explains that choice in the
    generated README before writing the rest of the structure. Don't force
    monorepo tooling (Turborepo, Nx, etc.) onto a small project.
-3. The agent generates config manifests appropriate to the stack
+4. The agent generates config manifests appropriate to the stack
    (`package.json`, `pyproject.toml`, etc.), README, `.gitignore`, a basic
    CI workflow file, and structured-but-empty source folders with a couple
    of placeholder files — a skeleton, not an implementation. **The folder
    layout must match `ARCHITECTURE.md`'s Folder Structure section** — if a
    reason to deviate turns up, reconcile it with the user rather than
    silently diverging from the doc.
-4. **Before running any install or network-touching command** (`npm
+5. The agent generates the project's Claude setup: a filled-in `CLAUDE.md`
+   (including real test/lint/typecheck/build commands that
+   `/validate-task` will run), `.claude/agents/` (`story-writer`,
+   `code-reviewer`, `domain-stakeholder`), and `.claude/skills/`
+   (`next-tasks`, `validate-task`, `ask-stakeholder`).
+6. **Before running any install or network-touching command** (`npm
    install`, `pip install`, `git push`, etc.), the agent must tell the user
    exactly what it's about to run and get explicit confirmation. Generating
    manifest files is fine without asking; running them is not.
-5. After scaffolding, update `output/<slug>/docs/MEMORY.md` directly (this
-   skill does this itself, not the `scaffolder` subagent, since it's
-   outside the subagent's `scaffold/`-only write scope): append "Scaffold
-   generated" to Completed and update Next Step to the first real
-   implementation task.
+7. Verify before finishing: no `{{placeholder}}` remains anywhere under
+   `output/<slug>/` outside `docs/`, `docs/` is unchanged, and the generated
+   layout matches `ARCHITECTURE.md`.
+8. After scaffolding, update `output/<slug>/docs/MEMORY.md` directly (this
+   skill does this itself, not the `scaffolder` subagent, since `docs/` is
+   outside the subagent's write scope): append "Project scaffolded (source
+   skeleton + Claude setup)" to Completed and update Next Step to the first
+   real implementation task — mentioning `/next-tasks` as the way to start.
 
 ## Output
 
-A tree view of what was created under `output/<slug>/scaffold/`, plus any
-manual next steps (e.g. "run `npm install` when ready").
+A tree view of what was created under `output/<slug>/` (docs plus
+everything new), the three project skills (slash commands) now available, and any manual
+next steps (e.g. "run `npm install` when ready", then open Claude Code in
+`output/<slug>/` and run `/next-tasks`).

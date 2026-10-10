@@ -1,10 +1,11 @@
 # Project Genesis
 
 A self-contained [Claude Code](https://claude.com/claude-code) toolkit that
-turns a rough software idea into a confirmed, nine-document planning set —
-PRD, architecture, design system, dev rules, tasks, test plan, security
-considerations, a decisions log, and a living status file — and,
-optionally, a scaffolded starter repo.
+turns a rough software idea into a confirmed, ten-document planning set —
+PRD, architecture, design system, dev rules, best practices, tasks, test
+plan, security considerations, a decisions log, and a living status file —
+and, optionally, a scaffolded starter project with its own Claude Code
+setup, generated right next to the docs.
 
 This repository *is* the tool. It's not an application you run outside of
 Claude Code, and it doesn't contain a product of its own — it contains
@@ -19,8 +20,8 @@ skills and subagents that Claude Code uses to plan *your next* project.
    stack if any, team size/timeline, constraints). Confirm the summary
    when asked.
 4. Review and confirm the recommended tech stack.
-5. Review the five core docs — PRD, architecture, design, rules, and
-   security — produced in parallel.
+5. Review the six core docs — PRD, architecture, design, rules, security,
+   and best practices — produced in parallel.
 6. Review the task breakdown, then the test plan.
 7. Decide whether you also want a scaffolded starter repo, or just the
    docs.
@@ -34,13 +35,30 @@ output/<project>/
 │   ├── ARCHITECTURE.md   # HOW the app works
 │   ├── DESIGN.md         # how it should look and feel
 │   ├── RULES.md          # dev process rule book
+│   ├── BEST_PRACTICES.md # stack/project-specific coding practices
 │   ├── TASKS.md          # phased, sequential task breakdown
 │   ├── TEST_PLAN.md      # what "working" means, per feature
 │   ├── SECURITY.md       # production security considerations
 │   ├── DECISIONS.md      # architecture decision log
 │   └── MEMORY.md         # living project status (seeded, not finished)
-└── scaffold/             # only if you opted in
+│
+│   # only if you opted into scaffolding (generated next to docs/):
+├── CLAUDE.md             # project instructions for Claude Code
+├── .claude/
+│   ├── agents/           # story-writer, code-reviewer, domain-stakeholder
+│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder
+├── README.md, .gitignore, manifests, CI
+└── <source folders>      # layout matches ARCHITECTURE.md
 ```
+
+If you scaffold, open Claude Code in `output/<project>/` and use:
+
+- `/next-tasks [N | TASK-ID]` — turn the next tasks in `docs/TASKS.md` into
+  user stories with acceptance criteria.
+- `/validate-task [TASK-ID]` — check a task's work: acceptance criteria,
+  tests/lint, and a code review against `docs/BEST_PRACTICES.md`.
+- `/ask-stakeholder <question>` — ask a domain-expert stand-in that answers
+  only from the docs and flags anything they don't cover.
 
 `output/` is gitignored here — copy the generated project out (or
 `git init` it) once you've reviewed it. **Treat everything generated as a
@@ -63,23 +81,26 @@ review or adjust before moving on:
    already have in mind), always with at least one alternative and
    current-version verification via web search, then logs the decision to
    `DECISIONS.md`.
-3. **Five core docs, in parallel** — `PRD.md`, `ARCHITECTURE.md`,
-   `DESIGN.md`, `RULES.md`, and `SECURITY.md`, since all five only need the
-   confirmed discovery summary + stack, not each other.
+3. **Six core docs, in parallel** — `PRD.md`, `ARCHITECTURE.md`,
+   `DESIGN.md`, `RULES.md`, `SECURITY.md`, and `BEST_PRACTICES.md`, since
+   all six only need the confirmed discovery summary + stack, not each
+   other.
 4. **Task planner** — breaks the confirmed PRD + architecture into
    `TASKS.md`, a phased, sequential list where each task tracks through
    Implement → Test → Review → Complete, and seeds `MEMORY.md`.
 5. **Test planner** — writes `TEST_PLAN.md`, a per-feature checklist
    defining what "working" actually means, scoped to what's in `TASKS.md`.
-6. **Repo scaffolder** *(optional)* — generates an actual folder/file
-   skeleton (manifests, README, CI, placeholder source files) matching
+6. **Repo scaffolder** *(optional)* — generates the project directly into
+   `output/<project>/` next to `docs/`: an actual folder/file skeleton
+   (manifests, README, CI, placeholder source files) matching
    `ARCHITECTURE.md`'s folder structure, sized to the project — no
-   monorepo tooling forced onto a weekend project. Never runs an install or
+   monorepo tooling forced onto a weekend project — plus the project's own
+   Claude setup (`CLAUDE.md`, subagents, and the three skills above). Never runs an install or
    any network-touching command without asking first.
 
 You can also invoke any individual skill (`discovery`, `stack-advisor`,
 `prd-writer`, `architecture-writer`, `design-writer`, `rules-writer`,
-`security-writer`, `task-planner`, `test-planner`, `repo-scaffolder`) if
+`security-writer`, `best-practices-writer`, `task-planner`, `test-planner`, `repo-scaffolder`) if
 you just want one piece — each states its own precondition and will tell
 you if an earlier stage needs to run first.
 
@@ -97,6 +118,7 @@ README.md                  this file
 │   ├── design-writer/
 │   ├── rules-writer/
 │   ├── security-writer/
+│   ├── best-practices-writer/
 │   ├── task-planner/
 │   ├── test-planner/
 │   ├── repo-scaffolder/
@@ -110,7 +132,9 @@ README.md                  this file
     ├── task-planner.md
     ├── qa-planner.md
     └── scaffolder.md
-templates/                 doc templates + stack presets the skills follow
+templates/                 doc templates + stack presets the skills follow;
+                           project-claude/ holds the CLAUDE.md template,
+                           agents and skills copied into generated projects
 output/                    generated projects land here (gitignored)
 ```
 
@@ -121,7 +145,8 @@ output/                    generated projects land here (gitignored)
   users, main outcome, MVP, and out-of-scope — not just the pitch.
 - Later docs respect dependency order: `task-planner` needs confirmed
   `PRD.md` + `ARCHITECTURE.md`; `test-planner` needs confirmed `TASKS.md`;
-  `repo-scaffolder` needs confirmed `ARCHITECTURE.md` + `RULES.md`.
+  `repo-scaffolder` needs confirmed `ARCHITECTURE.md` + `RULES.md` +
+  `BEST_PRACTICES.md`.
 - All generated files stay inside `output/` — nothing is written elsewhere.
 - Assumptions made in the absence of a real answer are flagged inline in
   generated docs (`> **Assumption:** ...`) so you can spot and fix them

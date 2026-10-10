@@ -31,7 +31,9 @@ You are invoked for one of two outputs, depending on which skill called you:
    authentication, deployment — restate the confirmed stack decision, don't
    re-litigate it), system architecture (how components communicate),
    folder structure (matching what `repo-scaffolder` will actually
-   generate, with a short worked example of adding a new feature), and
+   generate — the project root is `output/<project>/` itself, so the tree
+   includes `docs/`, `CLAUDE.md`, and `.claude/` alongside the source
+   folders — with a short worked example of adding a new feature), and
    architectural rules (hard, enforceable constraints on where logic may
    live — e.g. "UI components must not contain database logic" — not
    aspirational guidance).

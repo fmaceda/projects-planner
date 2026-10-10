@@ -1,6 +1,6 @@
 ---
 name: security-writer
-description: Write output/<project>/docs/SECURITY.md from a confirmed discovery summary and confirmed tech stack, following templates/security-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, design-writer, and rules-writer.
+description: Write output/<project>/docs/SECURITY.md from a confirmed discovery summary and confirmed tech stack, following templates/security-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, design-writer, rules-writer, and best-practices-writer.
 ---
 
 # Security Writer
@@ -35,7 +35,8 @@ that skill first instead of proceeding.
 ## Notes
 
 - This can run in parallel with `prd-writer`, `architecture-writer`,
-  `design-writer`, and `rules-writer` — all five only need the confirmed
+  `design-writer`, `rules-writer`, and `best-practices-writer` — all six only
+  need the confirmed
   discovery summary + stack, not each other's output.
 - This is a security-adjacent document. The agent is expected to label
   guidance as industry best practice where it hasn't been checked against

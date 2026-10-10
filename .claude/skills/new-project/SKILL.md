@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Entry point for Project Genesis — orchestrates discovery, stack-advisor, prd-writer, architecture-writer, design-writer, rules-writer, security-writer, task-planner, test-planner, and (optionally) repo-scaffolder to turn a rough software idea into a confirmed, nine-document planning set and optional starter repo skeleton. Use when the user runs /new-project, or says something like "I have an idea for a new project" / "help me plan out a new app."
+description: Entry point for Project Genesis — orchestrates discovery, stack-advisor, prd-writer, architecture-writer, design-writer, rules-writer, security-writer, best-practices-writer, task-planner, test-planner, and (optionally) repo-scaffolder to turn a rough software idea into a confirmed, ten-document planning set and optional starter project (source skeleton plus Claude Code setup, generated alongside the docs). Use when the user runs /new-project, or says something like "I have an idea for a new project" / "help me plan out a new app."
 ---
 
 # New Project (orchestrator)
@@ -36,13 +36,13 @@ and dumps everything at the end.
    adjusted).
 
 3. **Core docs, in parallel** — invoke `prd-writer`, `architecture-writer`,
-   `design-writer`, `rules-writer`, and `security-writer` together (all
-   five only need the confirmed discovery summary + confirmed stack, not
-   each other's output). Show the user each result. Let them request
-   changes to any before moving on. Do not proceed until **all five** are
-   confirmed — `task-planner` needs PRD + ARCHITECTURE, and
-   `repo-scaffolder` later needs ARCHITECTURE + RULES, so none of the five
-   can be left dangling.
+   `design-writer`, `rules-writer`, `security-writer`, and
+   `best-practices-writer` together (all six only need the confirmed
+   discovery summary + confirmed stack, not each other's output). Show the
+   user each result. Let them request changes to any before moving on. Do
+   not proceed until **all six** are confirmed — `task-planner` needs PRD +
+   ARCHITECTURE, and `repo-scaffolder` later needs ARCHITECTURE + RULES +
+   BEST_PRACTICES, so none of the six can be left dangling.
 
 4. **Task planning** — invoke the `task-planner` skill with the confirmed
    PRD and confirmed ARCHITECTURE. It writes `TASKS.md` (phased, sequential
@@ -58,11 +58,15 @@ and dumps everything at the end.
    either answer.
 
 7. **Scaffold (if yes)** — invoke `repo-scaffolder` with the confirmed
-   stack, confirmed ARCHITECTURE.md/RULES.md, and discovery notes. The
-   generated folder layout must match ARCHITECTURE.md's Folder Structure.
-   Show the user the resulting tree and any manual next steps (e.g. running
-   an install) before finishing. The skill updates `MEMORY.md` after
-   scaffolding completes.
+   stack, confirmed ARCHITECTURE.md/RULES.md/BEST_PRACTICES.md, and
+   discovery notes. The project is generated directly into
+   `output/<slug>/` next to `docs/` (no `scaffold/` subfolder), and its
+   layout must match ARCHITECTURE.md's Folder Structure. It also includes
+   the project's own Claude setup: `CLAUDE.md`, `.claude/agents/`, and
+   `.claude/skills/` (`/next-tasks`, `/validate-task`,
+   `/ask-stakeholder`). Show the user the resulting tree and any manual
+   next steps (e.g. running an install) before finishing. The skill updates
+   `MEMORY.md` after scaffolding completes.
 
 ## Rules
 
@@ -70,7 +74,7 @@ and dumps everything at the end.
   file states its own precondition; respect it.
 - Never run the full pipeline silently — pause after each stage for the
   user to review/adjust.
-- Stage 3's five skills may run concurrently; nothing else in this pipeline
+- Stage 3's six skills may run concurrently; nothing else in this pipeline
   should be parallelized, since every other stage depends on the previous
   one's confirmed output.
 
@@ -87,11 +91,17 @@ Created in output/<slug>/:
   docs/RULES.md
   docs/TASKS.md
   docs/TEST_PLAN.md
+  docs/BEST_PRACTICES.md
   docs/SECURITY.md
   docs/DECISIONS.md
   docs/MEMORY.md
-  scaffold/          (if generated)
+  CLAUDE.md          (if scaffolded)
+  .claude/           (if scaffolded: agents/, skills/)
+  <source skeleton>  (if scaffolded, per ARCHITECTURE.md)
 ```
+
+If scaffolded, tell them to open Claude Code in `output/<slug>/` and start
+with `/next-tasks`.
 
 Remind the user this is a starting point that needs human review, not a
 finished product — PRD assumptions, architecture/design choices, task

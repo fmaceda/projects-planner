@@ -1,11 +1,13 @@
 # Project Genesis
 
 Project Genesis is a self-contained Claude Code toolkit that turns a rough
-software idea into a confirmed, nine-document planning set — covering what
+software idea into a confirmed, ten-document planning set — covering what
 you're building, why, how it's architected, how it should look, the rules
-of engagement, the task breakdown, the test plan, security considerations,
-and a running decisions/status log — and, optionally, a scaffolded starter
-repo. This repo *is* the tool; it is not itself an application.
+of engagement, stack-specific best practices, the task breakdown, the test
+plan, security considerations, and a running decisions/status log — and,
+optionally, a scaffolded starter project (with its own Claude Code setup)
+generated right alongside the docs. This repo *is* the tool; it is not
+itself an application.
 
 ## Workflow
 
@@ -28,16 +30,16 @@ stack-advisor ─────────► confirmed tech stack (validates use
    │                      given, else recommends one; user confirms/edits)
    │                      + writes DECISIONS.md
    │
-   ├────────────┬────────────┬────────────┬─────────────┐
-   ▼            ▼            ▼            ▼             │
-prd-writer  architecture-  design-    rules-       security-
-   │          writer       writer     writer        writer
-   │            │            │            │             │     (all five run
-   └─────┬──────┴─────┬──────┴─────┬──────┴─────────────┘      in parallel —
-         │            │            │                            all only
-         ▼            ▼            ▼                            need confirmed
-   task-planner ◄──────┘                                        discovery +
-   (needs confirmed PRD + ARCHITECTURE)                         stack)
+   ├────────────┬────────────┬────────────┬─────────────┬───────────────┐
+   ▼            ▼            ▼            ▼             ▼               │
+prd-writer  architecture-  design-    rules-       security-    best-practices-
+   │          writer       writer     writer        writer         writer
+   │            │            │            │             │               │
+   └─────┬──────┴─────┬──────┴─────┬──────┴─────────────┴───────────────┘
+         │            │            │      (all six run in parallel — all
+         ▼            ▼            ▼       only need confirmed discovery +
+   task-planner ◄──────┘                   stack)
+   (needs confirmed PRD + ARCHITECTURE)
          │
          ▼
    test-planner (needs confirmed TASKS.md)
@@ -46,9 +48,10 @@ prd-writer  architecture-  design-    rules-       security-
    "generate the repo skeleton too, or just the docs?"
          │
          ▼ (if yes)
-   repo-scaffolder ────► output/<project>/scaffold/
-                          (folder layout matches ARCHITECTURE.md; updates
-                          MEMORY.md on completion)
+   repo-scaffolder ────► output/<project>/   (alongside docs/ — no
+                          scaffold/ subfolder) source skeleton matching
+                          ARCHITECTURE.md + CLAUDE.md + .claude/agents +
+                          .claude/skills; updates MEMORY.md on completion
 ```
 
 Each stage shows its output to the user and lets them request changes
@@ -69,8 +72,8 @@ in validate mode since the stack is already decided.
 ## Hard gate: discovery must complete and be confirmed first
 
 No document-writing skill (`prd-writer`, `architecture-writer`,
-`design-writer`, `rules-writer`, `security-writer`, `task-planner`,
-`test-planner`) and no `repo-scaffolder` run may start before the
+`design-writer`, `rules-writer`, `security-writer`,
+`best-practices-writer`, `task-planner`, `test-planner`) and no `repo-scaffolder` run may start before the
 `discovery` skill has produced a summary **and the user has explicitly
 confirmed it**. This is not a suggestion — if you are about to invoke
 `stack-advisor` or any doc-writing/scaffolding skill and there is no
@@ -89,12 +92,14 @@ Beyond the hard gate above, later docs depend on earlier confirmed ones:
 - `task-planner` (TASKS.md + seeds MEMORY.md) requires confirmed `PRD.md`
   **and** confirmed `ARCHITECTURE.md`.
 - `test-planner` (TEST_PLAN.md) requires confirmed `TASKS.md`.
-- `repo-scaffolder` requires confirmed `ARCHITECTURE.md` **and**
-  `RULES.md` — the generated folder layout must match ARCHITECTURE.md's
-  Folder Structure section.
-- `prd-writer`, `architecture-writer`, `design-writer`, `rules-writer`, and
-  `security-writer` have no dependency on each other — only on confirmed
-  discovery + confirmed stack — so they run in parallel.
+- `repo-scaffolder` requires confirmed `ARCHITECTURE.md`, `RULES.md`, **and**
+  `BEST_PRACTICES.md` — the generated folder layout must match
+  ARCHITECTURE.md's Folder Structure section, and the generated
+  `/validate-task` review reads BEST_PRACTICES.md.
+- `prd-writer`, `architecture-writer`, `design-writer`, `rules-writer`,
+  `security-writer`, and `best-practices-writer` have no dependency on each
+  other — only on confirmed discovery + confirmed stack — so they run in
+  parallel.
 
 ## Where output goes
 
@@ -107,13 +112,27 @@ output/<slugified-project-name>/
 │   ├── ARCHITECTURE.md   # HOW the app works
 │   ├── DESIGN.md         # how it should look and feel
 │   ├── RULES.md          # dev process rule book
+│   ├── BEST_PRACTICES.md # stack/project-specific coding practices (BP-IDs)
 │   ├── TASKS.md          # phased, sequential task breakdown
 │   ├── TEST_PLAN.md      # what "working" means, per feature
 │   ├── SECURITY.md       # production security considerations
 │   ├── DECISIONS.md      # architecture decision log
 │   └── MEMORY.md         # living project status (seeded, not finished)
-└── scaffold/             # only if the user opts into scaffolding
+│
+│   # only if the user opts into scaffolding — generated directly into
+│   # output/<project>/, next to docs/ (there is no scaffold/ subfolder):
+├── CLAUDE.md             # project instructions for Claude Code
+├── .claude/
+│   ├── agents/           # story-writer, code-reviewer, domain-stakeholder
+│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder
+├── README.md, .gitignore, manifests, CI
+└── <source folders>      # layout matches ARCHITECTURE.md
 ```
+
+The generated project's Claude setup is built from `templates/project-claude/`.
+`/validate-task` reads the test/lint commands from the generated `CLAUDE.md`
+and reviews code against `docs/BEST_PRACTICES.md`; `/ask-stakeholder` answers
+only from `docs/` and flags anything the docs don't cover.
 
 `output/` is gitignored in this repo — generated projects are meant to be
 copied out (or `git init`'d themselves) once reviewed, not committed here.
@@ -129,11 +148,12 @@ real build work happens, not treated as finished output.
 | `idea-generator` | `idea-generator` agent | Start of `/new-project`, only if the user opens with a stack and no concept yet |
 | `discovery` | `product-owner` agent | Start of `/new-project`, or any "I have an idea for..." conversation |
 | `stack-advisor` | `solutions-architect` agent | After discovery is confirmed |
-| `prd-writer` | `technical-writer` agent | After stack is confirmed, alongside the other four doc-writers |
-| `architecture-writer` | `technical-writer` agent | After stack is confirmed, alongside the other four doc-writers |
-| `design-writer` | `ux-designer` agent | After stack is confirmed, alongside the other four doc-writers |
-| `rules-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other four doc-writers |
-| `security-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other four doc-writers |
+| `prd-writer` | `technical-writer` agent | After stack is confirmed, alongside the other five doc-writers |
+| `architecture-writer` | `technical-writer` agent | After stack is confirmed, alongside the other five doc-writers |
+| `design-writer` | `ux-designer` agent | After stack is confirmed, alongside the other five doc-writers |
+| `rules-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other five doc-writers |
+| `security-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other five doc-writers |
+| `best-practices-writer` | `standards-keeper` agent | After stack is confirmed, alongside the other five doc-writers |
 | `task-planner` | `task-planner` agent | After PRD and ARCHITECTURE are both confirmed |
 | `test-planner` | `qa-planner` agent | After TASKS.md is confirmed |
 | `repo-scaffolder` | `scaffolder` agent | After the full doc set is confirmed, only if user opts in |
@@ -157,8 +177,10 @@ Subagents are intentionally narrow:
 - **ux-designer** — writes `DESIGN.md`: typography, color, core
   components, UX requirements, tied to the actual product and users rather
   than generic boilerplate.
-- **standards-keeper** — writes `RULES.md` (dev process rules) and
-  `SECURITY.md` (production security considerations), tied to the
+- **standards-keeper** — writes `RULES.md` (dev process rules),
+  `SECURITY.md` (production security considerations), and
+  `BEST_PRACTICES.md` (stack/project-specific coding practices with
+  checkable BP-IDs, verified against current versions), tied to the
   confirmed stack. Leads with industry best practice (OWASP/NIST) on
   security-adjacent sections rather than leading with a caveat.
 - **task-planner** — writes `TASKS.md` (phased, sequential tasks covering
@@ -166,17 +188,19 @@ Subagents are intentionally narrow:
   seeds `MEMORY.md` with a fresh-start status.
 - **qa-planner** — writes `TEST_PLAN.md`: a per-feature checklist defining
   what "working" means, scoped to what's actually in TASKS.md.
-- **scaffolder** — generates the actual folder/file skeleton and config
-  files for the confirmed stack, matching `ARCHITECTURE.md`'s folder
-  structure exactly. Never runs installs or network-touching commands
-  without asking first.
+- **scaffolder** — generates the actual folder/file skeleton, config
+  files, and the project's own Claude setup (`CLAUDE.md`, agents,
+  skills) directly into `output/<project>/`, matching
+  `ARCHITECTURE.md`'s folder structure exactly and never touching
+  `docs/`. Never runs installs or network-touching commands without asking
+  first.
 
 ## Guardrails
 
 - Every skill/agent that writes files writes **only inside `output/`**,
   and each agent's own file is scoped further (e.g. `solutions-architect`
-  may only write `DECISIONS.md`; `scaffolder` may only write inside
-  `scaffold/`).
+  may only write `DECISIONS.md`; `scaffolder` may write anywhere in
+  `output/<project>/` except `docs/`).
 - Never run `npm install` (or any package-manager install / network
   command) without telling the user first and getting a go-ahead —
   generate the manifest files (package.json, requirements.txt, etc.) and

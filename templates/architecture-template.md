@@ -39,10 +39,17 @@
 
 <!-- The real top-level layout this project will use, as a tree. Match
      whatever repo-scaffolder will actually generate (monorepo/polyrepo/
-     single-repo) rather than a generic layout. -->
+     single-repo) rather than a generic layout. The project root IS
+     output/<project>/ — the scaffold is generated directly into it, next
+     to the docs — so the tree must include docs/, CLAUDE.md and .claude/
+     (agents/, skills/) alongside the source folders. -->
 
 ```
 {{project-root}}/
+├── docs/        # planning docs (PRD, ARCHITECTURE, BEST_PRACTICES, ...)
+├── CLAUDE.md    # project instructions for Claude Code
+├── .claude/     # agents/ and skills/ for this project
+└── ...          # source folders for this stack
 ```
 
 ### Adding a new feature

@@ -1,6 +1,6 @@
 ---
 name: architecture-writer
-description: Write output/<project>/docs/ARCHITECTURE.md from a confirmed discovery summary and confirmed tech stack, following templates/architecture-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, design-writer, rules-writer, and security-writer.
+description: Write output/<project>/docs/ARCHITECTURE.md from a confirmed discovery summary and confirmed tech stack, following templates/architecture-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, design-writer, rules-writer, security-writer, and best-practices-writer.
 ---
 
 # Architecture Writer
@@ -35,7 +35,8 @@ that skill first instead of proceeding.
 ## Notes
 
 - This can run in parallel with `prd-writer`, `design-writer`,
-  `rules-writer`, and `security-writer` — all five only need the confirmed
+  `rules-writer`, `security-writer`, and `best-practices-writer` — all six
+  only need the confirmed
   discovery summary + stack, not each other's output.
 - `task-planner` and `repo-scaffolder` both depend on this document being
   confirmed (task phases follow its layers; the scaffold's folder layout

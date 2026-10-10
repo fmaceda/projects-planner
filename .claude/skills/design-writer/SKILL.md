@@ -1,6 +1,6 @@
 ---
 name: design-writer
-description: Write output/<project>/docs/DESIGN.md from a confirmed discovery summary and confirmed tech stack, following templates/design-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, rules-writer, and security-writer.
+description: Write output/<project>/docs/DESIGN.md from a confirmed discovery summary and confirmed tech stack, following templates/design-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, rules-writer, security-writer, and best-practices-writer.
 ---
 
 # Design Writer
@@ -31,7 +31,8 @@ that skill first instead of proceeding.
 ## Notes
 
 - This can run in parallel with `prd-writer`, `architecture-writer`,
-  `rules-writer`, and `security-writer` — all five only need the confirmed
+  `rules-writer`, `security-writer`, and `best-practices-writer` — all six
+  only need the confirmed
   discovery summary + stack, not each other's output.
 - If discovery didn't surface brand guidelines or a reference product, the
   agent should choose a neutral placeholder system and flag it as an
