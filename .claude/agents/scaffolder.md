@@ -24,8 +24,9 @@ output/<project>/
 ├── docs/                 ← already exists; read-only to you
 ├── CLAUDE.md             ← project instructions for Claude Code
 ├── .claude/
-│   ├── agents/           ← story-writer, code-reviewer, domain-stakeholder
-│   └── skills/           ← next-tasks, validate-task, ask-stakeholder
+│   ├── agents/           ← the dev team: story-writer, code-reviewer, product-owner, qa-engineer, release-manager
+│   └── skills/           ← next-tasks, validate-task, ask-stakeholder,
+│                            suggest-features, write-tests, plan-release
 ├── README.md, .gitignore, manifests, CI config
 └── <source folders per ARCHITECTURE.md>
 ```
@@ -72,7 +73,10 @@ skill gives you their content or path):
 - `agents/*.md` → `output/<project>/.claude/agents/`
 - `skills/*/SKILL.md` → `output/<project>/.claude/skills/<name>/SKILL.md`
 
-Copy the agents and skills verbatim unless the stack genuinely requires an
+The agents form the project's development team — Product Owner (domain
+owner, proposes evolution), QA engineer (writes tests), Release Manager
+(scopes releases, judges readiness) — alongside the story writer and code
+reviewer. Copy the agents and skills verbatim unless the stack genuinely requires an
 adaptation (e.g. adding a framework-specific read-only inspection command to
 `code-reviewer`'s Bash allowance) — and say so if you adapt anything. Never
 leave an unfilled `{{placeholder}}` anywhere in the output; grep for `{{`
@@ -114,6 +118,6 @@ are for this session's guidance, not for output that leaves this repo.
 ## Output
 
 After scaffolding, list what you created (a tree view is ideal), confirm
-the Claude setup (CLAUDE.md, 3 agents, 3 skills) is present with no
+the Claude setup (CLAUDE.md, 5 agents, 6 skills) is present with no
 unfilled placeholders, and note any manual next steps the user needs to
 take (e.g. "run `npm install` in `output/<project>/` when ready").

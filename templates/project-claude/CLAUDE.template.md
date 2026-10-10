@@ -15,7 +15,9 @@ one before working — don't rely on memory of them.
 
 | Doc | Read it for |
 |---|---|
-| `docs/PRD.md` | What and why; MVP scope; what is out of scope |
+| `docs/PRD.md` | What and why; the **MVP baseline**; what is out of scope |
+| `docs/BACKLOG.md` | Everything proposed after the MVP: accepted / deferred / rejected features and improvements |
+| `docs/releases/` | One file per planned/shipped release: scope, requirements, tasks, cut criteria |
 | `docs/ARCHITECTURE.md` | Structure, folder layout, hard layer rules |
 | `docs/DESIGN.md` | Look and feel, components, UX requirements |
 | `docs/RULES.md` | Dev process: before coding, testing, git |
@@ -52,6 +54,9 @@ one before working — don't rely on memory of them.
 - Never run installs or other network-touching commands without asking.
 - Never commit secrets; follow `docs/SECURITY.md`.
 - Keep `docs/MEMORY.md` current whenever a task's status changes.
+- `docs/PRD.md` is the MVP baseline; post-MVP requirements live in
+  `docs/BACKLOG.md` and only become work after you accept them and they are
+  scheduled with `/plan-release`.
 
 ## Project skills (in `.claude/skills/`, invoked as slash commands)
 
@@ -59,15 +64,27 @@ one before working — don't rely on memory of them.
   stories with acceptance criteria, derived from the docs.
 - `/validate-task [TASK-ID]` — verify a task's work: acceptance criteria,
   tests/lint, and a code review against `docs/BEST_PRACTICES.md`.
-- `/ask-stakeholder <question>` — ask a domain-expert stakeholder (answers
-  only from the docs, and flags what it can't answer).
+- `/ask-stakeholder <question>` — ask the Product Owner a domain question
+  (answers only from the docs/code, and flags what it can't answer).
+- `/suggest-features [focus]` — the Product Owner proposes new features and
+  improvements to what's built; **you decide** which to accept. Accepted ones
+  are recorded as requirements in `docs/BACKLOG.md`.
+- `/write-tests [TASK-ID | feature | path] [unit|integration|e2e|all]` — the
+  QA engineer designs and writes tests, runs them, and reports defects.
+- `/plan-release [version | check]` — the Release Manager (with the Product
+  Owner) scopes a release — requirements and tasks — or checks whether the
+  project is ready to cut one.
 
 ## Subagents (in `.claude/agents/`)
 
 - `story-writer` — drafts stories/acceptance criteria from the docs.
 - `code-reviewer` — reviews a diff against BEST_PRACTICES, RULES,
   ARCHITECTURE, and SECURITY.
-- `domain-stakeholder` — domain expert who answers from the docs.
+- `product-owner` — owns the domain; answers questions and proposes how the
+  product should evolve. Suggests; never decides scope.
+- `qa-engineer` — writes unit/integration/e2e tests; touches only test files.
+- `release-manager` — scopes releases and judges readiness to cut; recommends,
+  never tags or publishes.
 
 {{Notes: repo-shape rationale in one or two lines, plus any assumption the
 scaffolder had to make.}}

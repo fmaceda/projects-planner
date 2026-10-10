@@ -62,9 +62,11 @@ and dumps everything at the end.
    discovery notes. The project is generated directly into
    `output/<slug>/` next to `docs/` (no `scaffold/` subfolder), and its
    layout must match ARCHITECTURE.md's Folder Structure. It also includes
-   the project's own Claude setup: `CLAUDE.md`, `.claude/agents/`, and
-   `.claude/skills/` (`/next-tasks`, `/validate-task`,
-   `/ask-stakeholder`). Show the user the resulting tree and any manual
+   the project's own Claude setup: `CLAUDE.md`, `.claude/agents/` (a dev
+   team — Product Owner, QA engineer, Release Manager, story writer, code
+   reviewer), and `.claude/skills/` (`/next-tasks`, `/validate-task`,
+   `/ask-stakeholder`, `/suggest-features`, `/write-tests`,
+   `/plan-release`), plus a seeded `docs/BACKLOG.md`. Show the user the resulting tree and any manual
    next steps (e.g. running an install) before finishing. The skill updates
    `MEMORY.md` after scaffolding completes.
 
@@ -95,6 +97,7 @@ Created in output/<slug>/:
   docs/SECURITY.md
   docs/DECISIONS.md
   docs/MEMORY.md
+  docs/BACKLOG.md    (if scaffolded — seeded, grows via /suggest-features)
   CLAUDE.md          (if scaffolded)
   .claude/           (if scaffolded: agents/, skills/)
   <source skeleton>  (if scaffolded, per ARCHITECTURE.md)

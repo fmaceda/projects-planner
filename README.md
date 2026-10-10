@@ -42,11 +42,14 @@ output/<project>/
 │   ├── DECISIONS.md      # architecture decision log
 │   └── MEMORY.md         # living project status (seeded, not finished)
 │
-│   # only if you opted into scaffolding (generated next to docs/):
+│   # only if you opted into scaffolding (generated next to docs/;
+│   # also seeds docs/BACKLOG.md — post-MVP requirements, kept by the team):
 ├── CLAUDE.md             # project instructions for Claude Code
 ├── .claude/
-│   ├── agents/           # story-writer, code-reviewer, domain-stakeholder
-│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder
+│   ├── agents/           # dev team: story-writer, code-reviewer, product-owner,
+│   │                     #   qa-engineer, release-manager
+│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder,
+│                         #   /suggest-features, /write-tests, /plan-release
 ├── README.md, .gitignore, manifests, CI
 └── <source folders>      # layout matches ARCHITECTURE.md
 ```
@@ -57,8 +60,16 @@ If you scaffold, open Claude Code in `output/<project>/` and use:
   user stories with acceptance criteria.
 - `/validate-task [TASK-ID]` — check a task's work: acceptance criteria,
   tests/lint, and a code review against `docs/BEST_PRACTICES.md`.
-- `/ask-stakeholder <question>` — ask a domain-expert stand-in that answers
-  only from the docs and flags anything they don't cover.
+- `/ask-stakeholder <question>` — ask the Product Owner a domain question;
+  answers only from the docs/code and flags anything they don't cover.
+- `/suggest-features [focus]` — the Product Owner proposes new features and
+  improvements to what's built; you accept/defer/reject, and accepted ones
+  become requirements in `docs/BACKLOG.md`.
+- `/write-tests [TASK-ID | feature | path] [unit|integration|e2e|all]` — the
+  QA engineer writes and runs tests and reports defects.
+- `/plan-release [version | check]` — the Release Manager and Product Owner
+  scope a release (requirements + tasks → `docs/releases/`) or check whether
+  the project is ready to cut one.
 
 `output/` is gitignored here — copy the generated project out (or
 `git init` it) once you've reviewed it. **Treat everything generated as a
@@ -95,7 +106,9 @@ review or adjust before moving on:
    (manifests, README, CI, placeholder source files) matching
    `ARCHITECTURE.md`'s folder structure, sized to the project — no
    monorepo tooling forced onto a weekend project — plus the project's own
-   Claude setup (`CLAUDE.md`, subagents, and the three skills above). Never runs an install or
+   Claude setup (`CLAUDE.md`, a small dev team of subagents — Product Owner,
+   QA engineer, Release Manager, plus story writer and code reviewer — and
+   the six skills above). Never runs an install or
    any network-touching command without asking first.
 
 You can also invoke any individual skill (`discovery`, `stack-advisor`,

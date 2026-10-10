@@ -118,13 +118,16 @@ output/<slugified-project-name>/
 │   ├── SECURITY.md       # production security considerations
 │   ├── DECISIONS.md      # architecture decision log
 │   └── MEMORY.md         # living project status (seeded, not finished)
+│   # (+ BACKLOG.md, seeded at scaffold time; releases/ created by /plan-release)
 │
 │   # only if the user opts into scaffolding — generated directly into
 │   # output/<project>/, next to docs/ (there is no scaffold/ subfolder):
 ├── CLAUDE.md             # project instructions for Claude Code
 ├── .claude/
-│   ├── agents/           # story-writer, code-reviewer, domain-stakeholder
-│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder
+│   ├── agents/           # dev team: story-writer, code-reviewer, product-owner,
+│   │                     #   qa-engineer, release-manager
+│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder,
+│                         #   /suggest-features, /write-tests, /plan-release
 ├── README.md, .gitignore, manifests, CI
 └── <source folders>      # layout matches ARCHITECTURE.md
 ```
@@ -133,6 +136,14 @@ The generated project's Claude setup is built from `templates/project-claude/`.
 `/validate-task` reads the test/lint commands from the generated `CLAUDE.md`
 and reviews code against `docs/BEST_PRACTICES.md`; `/ask-stakeholder` answers
 only from `docs/` and flags anything the docs don't cover.
+
+The generated project ships a small **development team** as subagents, each
+with a skill: **Product Owner** (`/suggest-features` — proposes new
+features/improvements, the user decides, accepted ones are recorded in
+`docs/BACKLOG.md`), **QA engineer** (`/write-tests` — unit, integration, e2e;
+writes only test files), and **Release Manager** (`/plan-release` — scopes a
+release with requirements and tasks into `docs/releases/`, or checks readiness
+to cut; never tags or publishes). `PRD.md` stays the MVP baseline.
 
 `output/` is gitignored in this repo — generated projects are meant to be
 copied out (or `git init`'d themselves) once reviewed, not committed here.

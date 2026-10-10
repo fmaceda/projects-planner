@@ -49,8 +49,10 @@ every doc-writing stage has completed and the user has explicitly opted in
 5. The agent generates the project's Claude setup: a filled-in `CLAUDE.md`
    (including real test/lint/typecheck/build commands that
    `/validate-task` will run), `.claude/agents/` (`story-writer`,
-   `code-reviewer`, `domain-stakeholder`), and `.claude/skills/`
-   (`next-tasks`, `validate-task`, `ask-stakeholder`).
+   `code-reviewer`, `product-owner`, `qa-engineer`, `release-manager` — the
+   project's development team), and `.claude/skills/` (`next-tasks`,
+   `validate-task`, `ask-stakeholder`, `suggest-features`, `write-tests`,
+   `plan-release`).
 6. **Before running any install or network-touching command** (`npm
    install`, `pip install`, `git push`, etc.), the agent must tell the user
    exactly what it's about to run and get explicit confirmation. Generating
@@ -63,10 +65,14 @@ every doc-writing stage has completed and the user has explicitly opted in
    outside the subagent's write scope): append "Project scaffolded (source
    skeleton + Claude setup)" to Completed and update Next Step to the first
    real implementation task — mentioning `/next-tasks` as the way to start.
+   Also seed `output/<slug>/docs/BACKLOG.md` from
+   `templates/backlog-template.md` (project name filled in, no entries) —
+   the Product Owner and Release Manager skills build on it. Don't create
+   `docs/releases/`; `/plan-release` makes it on first use.
 
 ## Output
 
 A tree view of what was created under `output/<slug>/` (docs plus
-everything new), the three project skills (slash commands) now available, and any manual
+everything new), the six project skills (slash commands) and five agents now available, and any manual
 next steps (e.g. "run `npm install` when ready", then open Claude Code in
 `output/<slug>/` and run `/next-tasks`).
