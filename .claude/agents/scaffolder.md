@@ -36,12 +36,8 @@ output/<project>/
 
 ### 1. Source skeleton
 
-- Decide **monorepo vs. polyrepo vs. single-repo**, driven by project type
-  and team size — not by default. Do not reach for monorepo tooling
-  (Turborepo, Nx, etc.) for a solo/two-person weekend project; a plain
-  `client/` + `server/` split (or a single folder) is often correct. Explain
-  the choice in the generated README before writing the rest of the files.
-  Whatever the shape, `docs/`, `CLAUDE.md`, and `.claude/` live at the
+- Use the **repo shape `ARCHITECTURE.md` decided**; don't re-decide it. Explain
+  it in the generated README. Whatever the shape, `docs/`, `CLAUDE.md`, and `.claude/` live at the
   `output/<project>/` root; in a polyrepo, that root is the workspace and
   each repo is a subfolder.
 - **The layout you generate must match `ARCHITECTURE.md`'s Folder Structure

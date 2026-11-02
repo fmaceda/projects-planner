@@ -40,10 +40,8 @@ until it's there.
    - the absolute path of this toolkit's root `CLAUDE.md`, using forward
      slashes and a drive letter on Windows (e.g.
      `E:/path/to/toolkit/CLAUDE.md`), for the generated local setting
-3. The agent decides monorepo vs. polyrepo vs. single-repo based on project
-   type and team size (not a default), and explains that choice in the
-   generated README before writing the rest of the structure. Don't force
-   monorepo tooling (Turborepo, Nx, etc.) onto a small project.
+3. The agent uses the repo shape `ARCHITECTURE.md` decided and explains it in
+   the generated README.
 4. The agent generates config manifests appropriate to the stack
    (`package.json`, `pyproject.toml`, etc.), README, `.gitignore`, a basic
    CI workflow file, and structured-but-empty source folders with a couple
@@ -81,6 +79,10 @@ until it's there.
    the Product Owner and Release Manager skills build on it. Don't create
    `docs/releases/`; `/plan-release` makes it on first use. Record `scaffolded`
    in `.genesis/state.json`.
+9. Ask the user whether to make the first commit now: the docs, skeleton, and
+   Claude setup, in the new repo. Recommend yes, because `/validate-task` reviews
+   what changed since a commit, and without one it has no diff to work from. Only
+   commit if they say yes.
 
 ## Output
 

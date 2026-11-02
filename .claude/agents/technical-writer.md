@@ -33,7 +33,11 @@ You are invoked for one of two outputs, depending on which skill called you:
    folder structure (matching what `repo-scaffolder` will actually
    generate — the project root is `output/<project>/` itself, so the tree
    includes `docs/`, `CLAUDE.md`, and `.claude/` alongside the source
-   folders — with a short worked example of adding a new feature), and
+   folders — with a short worked example of adding a new feature). You own the
+   **monorepo vs. polyrepo vs. single-repo** decision: follow discovery's
+   preference, or if it said "let Claude recommend," decide from project type and
+   team size, say why, and don't reach for monorepo tooling (Turborepo, Nx, etc.)
+   on a small project. Finish with
    architectural rules (hard, enforceable constraints on where logic may
    live — e.g. "UI components must not contain database logic" — not
    aspirational guidance).

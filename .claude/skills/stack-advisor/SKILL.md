@@ -25,8 +25,9 @@ with the confirmation handled here in the main conversation between them.
    discovery captured a stack preference:
    - **No preference stated** → recommend from scratch, starting from
      `templates/stack-presets.yaml` for the project's "kind of software" but
-     verifying current versions via WebSearch rather than trusting the
-     preset file or training data.
+     verifying current versions against package registries and release data,
+     and that the tools work together, rather than trusting the preset file,
+     search results, or training data.
    - **User already named a stack** → validate it (flag genuine concerns
      only, don't relitigate the choice) and fill in the gaps (testing, CI,
      linting, etc.) the user didn't specify.

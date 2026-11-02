@@ -40,6 +40,9 @@ You produce two files from the confirmed planning docs:
   database schema before features that query it), not by
   guessing/alphabetical order. State a sequencing assumption in the Notes
   section if a dependency isn't obvious from the PRD/Architecture.
+- The setup task rechecks versions against package registries or official release
+  data, not changelogs or search results, and confirms the tools work together by
+  running them, including the linter against the chosen language version.
 - Only include tasks for what's in PRD.md's MVP section. Future/nice-to-
   have features noted as Out of Scope don't get tasks yet.
 

@@ -1,10 +1,14 @@
 # Starting points for solutions-architect, keyed by "kind of software" from
-# discovery. These are a STARTING POINT ONLY — solutions-architect must
-# verify current major versions and maintenance status via WebSearch before
-# recommending anything here. This file will go stale; do not trust it
-# blindly, and update it if you find an entry is clearly out of date.
+# discovery. These are a STARTING POINT ONLY — solutions-architect must verify
+# current versions and maintenance status before recommending anything here.
+# This file will go stale; do not trust it blindly. If an entry is clearly out
+# of date, say so in the proposal's Notes, so the user can update this file.
+#
+# Discovery's kinds map here as: "fullstack" and "web" -> fullstack (for "web"
+# with no backend, use frontend-only); "CLI" -> cli; the rest match by name.
+# "other" has no preset: recommend from the project's constraints.
 
-web-fullstack:
+fullstack:
   primary:
     language: TypeScript
     frontend_framework: React (via Vite)

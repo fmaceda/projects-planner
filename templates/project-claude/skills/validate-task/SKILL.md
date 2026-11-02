@@ -21,7 +21,8 @@ Validate the implementation of a task. Arguments: `$ARGUMENTS`
 2. **Find what changed.** `git status` and `git diff` (plus `git log` for
    committed work on the branch). If the change set isn't obvious, or
    includes files unrelated to the task, ask the user which files belong to
-   it. No git history → ask for the file list.
+   it. No commits yet → there's no diff to review, so ask for the file list and
+   suggest making a baseline commit of everything except this task's work.
 3. **Run the automated checks** listed under *Commands* in `CLAUDE.md`:
    test, lint, typecheck, build — whichever apply. Run them as written.
    Never run an install or any command that touches the network; if
