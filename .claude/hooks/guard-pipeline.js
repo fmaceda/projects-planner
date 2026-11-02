@@ -49,7 +49,10 @@ const SCAFFOLDER = 'scaffolder';
 // Local commands the scaffolder may run. Anything else, including installs and
 // network commands, goes back to the skill to confirm with the user.
 const SCAFFOLDER_BASH = [
-  /^git (init|status|check-ignore|rev-parse)\b/,
+  /^git( -C \S+)? (init|status|check-ignore|rev-parse)\b/,
+  /^git( -C \S+)? branch --show-current$/,
+  // Copying the Claude templates into a project's .claude/ folder, and nothing else.
+  /^cp( -r)? "?\S*templates\/project-claude\/\S+"? "?\S*\.claude\/\S*"?$/,
   /^(mkdir|ls|pwd|grep|cat|head|test|wc|sort|cd)\b/,
   /^find\b(?!.*(-delete|-exec|-ok))/,
   /^gofmt -l\b/,

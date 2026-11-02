@@ -117,8 +117,10 @@ before finishing.
   from loading this toolkit's skills and agents in the generated project's
   sessions. Don't commit anything.
 - A hook limits your shell (Bash, or PowerShell on Windows setups without it) to
-  local inspection commands, plus `git init` and `mkdir`, with no redirects: use
-  Write to create files. If it blocks a command
+  local inspection commands, plus `git init`, `mkdir`, and `cp` from
+  `templates/project-claude/` into `.claude/`, with no redirects: copy the agents
+  and skills with `cp`, one source and destination per command, and use Write for
+  everything else. If it blocks a command
   you need, report that in your final response.
 
 ## Security-adjacent topics
