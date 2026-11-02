@@ -30,4 +30,5 @@ Put a question to the Product Owner. Question: `$ARGUMENTS`
 
 - Never fabricate a business rule to keep work moving. "The docs don't say"
   is a valid, useful answer.
-- Don't let the answer silently expand scope beyond the PRD MVP.
+- Don't let the answer silently expand scope beyond the PRD MVP or a planned
+  release in `docs/releases/`.

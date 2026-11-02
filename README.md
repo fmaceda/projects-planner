@@ -54,7 +54,8 @@ output/<project>/
 └── <source folders>      # layout matches ARCHITECTURE.md
 ```
 
-If you scaffold, open Claude Code in `output/<project>/` and use:
+If you scaffold, copy `output/<project>/` (including `.git/` and `.claude/`) to
+where you keep your projects, open Claude Code there, and use:
 
 - `/next-tasks [N | TASK-ID]` — turn the next tasks in `docs/TASKS.md` into
   user stories with acceptance criteria.
@@ -71,8 +72,10 @@ If you scaffold, open Claude Code in `output/<project>/` and use:
   scope a release (requirements + tasks → `docs/releases/`) or check whether
   the project is ready to cut one.
 
-`output/` is gitignored here — copy the generated project out (or
-`git init` it) once you've reviewed it. **Treat everything generated as a
+`output/` is gitignored here, so copy the generated project out once you've
+reviewed it. Opening it in place also works: a scaffolded project has its own
+git repository and a local setting that keeps this toolkit's `CLAUDE.md` out of
+its sessions. **Treat everything generated as a
 draft that needs human review**, not a finished product — assumptions,
 scope, architecture/design choices, and security notes should all be
 sanity-checked before you start building on top of it. `MEMORY.md` is the
@@ -136,8 +139,9 @@ README.md                  this file
 │   ├── test-planner/
 │   ├── repo-scaffolder/
 │   └── new-project/       orchestrator — entry point for /new-project
-└── agents/                the personas each skill delegates to
-    ├── product-owner.md
+└── agents/                the personas skills delegate to (discovery runs in
+    │                      the main conversation, so it has no agent)
+    ├── idea-generator.md
     ├── solutions-architect.md
     ├── technical-writer.md
     ├── ux-designer.md

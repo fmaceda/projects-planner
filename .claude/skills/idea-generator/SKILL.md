@@ -20,12 +20,22 @@ force an idea-generation detour on someone who doesn't need it.
 
 ## What to do
 
-1. Delegate to the `idea-generator` subagent via the Task tool, passing the
-   stack the user stated and any domain/interest hint they gave.
-2. The agent proposes 2-3 concrete concepts tailored to that stack's actual
-   strengths. Let the user pick one, ask it to mix elements from two, or
-   request another batch — don't force a pick from the first batch shown.
-3. Once the user settles on a concept, this skill's job is done.
+The subagent can't talk to the user, so you handle every question and choice
+here in the main conversation.
+
+1. If the user gave a stack with no domain, interest, or problem area, ask one
+   quick question about it, or offer to range across a few different domains.
+   Don't silently pick a domain for them.
+2. Delegate to the `idea-generator` subagent via the Task tool, passing the
+   stack the user stated and the domain/interest hint (or "range across
+   domains").
+3. Show the user the 2-3 concepts it returns. Let them pick one, mix elements
+   from two, or request another batch — don't force a pick from the first
+   batch shown. For a mix or a new batch, invoke the subagent again, passing
+   the earlier concepts and what the user wants changed.
+4. Make clear that the chosen idea and its target users are a **starting
+   point** that discovery will still confirm and refine. Once the user settles
+   on a concept, this skill's job is done.
 
 ## Handoff to discovery
 
@@ -33,6 +43,7 @@ Hand the chosen concept forward into `discovery` as a **seed**, not a
 finished summary:
 
 - Seed pitch = the chosen one-line pitch
+- Seed target users = the chosen concept's target users
 - Seed "kind of software" = the chosen concept's kind of software
 - Preferred stack = already decided (exactly as the user stated it —
   unvalidated)

@@ -80,10 +80,12 @@ confirmed it**. This is not a suggestion — if you are about to invoke
 confirmed discovery summary in the conversation, stop and run discovery
 first.
 
-Discovery must specifically capture: the problem being solved, who the
-user is, the main outcome/goal, the MVP (which modules/features are
-included), and what is explicitly out of scope for the first version — not
-just the pitch and logistics.
+Discovery must specifically capture: the project name and slug, the problem
+being solved, who the user is, the main outcome/goal, the MVP (which
+modules/features are included), and what is explicitly out of scope for the
+first version — not just the pitch and logistics. The slug is set once, in
+discovery, after checking `output/<slug>/` doesn't already exist; later stages
+never derive their own.
 
 ## Document dependency order
 
@@ -146,7 +148,11 @@ release with requirements and tasks into `docs/releases/`, or checks readiness
 to cut; never tags or publishes). `PRD.md` stays the MVP baseline.
 
 `output/` is gitignored in this repo — generated projects are meant to be
-copied out (or `git init`'d themselves) once reviewed, not committed here.
+copied out once reviewed, not committed here. Each scaffolded project gets its
+own `git init` and a gitignored `.claude/settings.local.json` with
+`claudeMdExcludes`, because Claude Code otherwise loads ancestor `CLAUDE.md`
+files, and this repo's skills and agents when there's no nearer repo root, in
+sessions opened inside `output/<project>/`.
 
 `MEMORY.md` is the one file that's meant to keep changing after generation
 — it's seeded with a fresh-start state and is meant to be kept current as
@@ -157,7 +163,7 @@ real build work happens, not treated as finished output.
 | Skill | Delegates to | Fires when |
 |---|---|---|
 | `idea-generator` | `idea-generator` agent | Start of `/new-project`, only if the user opens with a stack and no concept yet |
-| `discovery` | `product-owner` agent | Start of `/new-project`, or any "I have an idea for..." conversation |
+| `discovery` | none — runs in the main conversation | Start of `/new-project`, or any "I have an idea for..." conversation |
 | `stack-advisor` | `solutions-architect` agent | After discovery is confirmed |
 | `prd-writer` | `technical-writer` agent | After stack is confirmed, alongside the other five doc-writers |
 | `architecture-writer` | `technical-writer` agent | After stack is confirmed, alongside the other five doc-writers |
@@ -170,18 +176,21 @@ real build work happens, not treated as finished output.
 | `repo-scaffolder` | `scaffolder` agent | After the full doc set is confirmed, only if user opts in |
 | `new-project` | orchestrates all of the above | `/new-project` |
 
+Subagents can't ask the user questions, so all interviews and confirmations
+happen in the main conversation, inside the skill. A subagent returns its work
+to the skill, and the skill talks to the user.
+
 Subagents are intentionally narrow:
 
 - **idea-generator** — proposes stack-fit app concepts when the user starts
-  from a stack instead of an idea. No file access; hands back the user's
-  picked concept as a seed pitch for discovery, and never validates or
-  adjusts the stack itself.
-- **product-owner** — runs the discovery interview. No file access; hands
-  back structured notes to the orchestrator.
+  from a stack instead of an idea. No file access; returns concepts to its
+  skill, which handles the user's pick, and never validates or adjusts the
+  stack itself.
 - **solutions-architect** — recommends/validates the tech stack, always
-  with at least one alternative and a stated reason, and writes
-  `DECISIONS.md` once confirmed. Uses WebSearch to check current major
-  versions instead of trusting memory or the presets file.
+  with at least one alternative and a stated reason. Invoked twice: to return
+  a proposal, then to write `DECISIONS.md` once its skill has the user's
+  confirmation. Uses WebSearch to check current major versions instead of
+  trusting memory or the presets file.
 - **technical-writer** — writes `PRD.md` and `ARCHITECTURE.md` from
   confirmed discovery + stack, following the templates in `templates/`.
   Flags any section it had to fill with an assumption.
@@ -203,8 +212,8 @@ Subagents are intentionally narrow:
   files, and the project's own Claude setup (`CLAUDE.md`, agents,
   skills) directly into `output/<project>/`, matching
   `ARCHITECTURE.md`'s folder structure exactly and never touching
-  `docs/`. Never runs installs or network-touching commands without asking
-  first.
+  `docs/`. Runs `git init`, but never installs or network-touching commands:
+  it lists those for its skill to confirm with the user.
 
 ## Guardrails
 

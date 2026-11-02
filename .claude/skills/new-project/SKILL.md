@@ -22,10 +22,12 @@ and dumps everything at the end.
 
 1. **Discovery** — invoke the `discovery` skill. If stage 0 ran, pass along
    the seed pitch and the already-decided stack so discovery doesn't re-ask
-   for either. Discovery must capture, at minimum, the problem statement,
-   target users, main outcome, pitch, kind of software, MVP scope, and out
-   of scope — not just the pitch and logistics. Do not proceed until it
-   returns a confirmed summary (see the hard gate in the root `CLAUDE.md`).
+   for either. Discovery must capture, at minimum, the project name and slug,
+   problem statement, target users, main outcome, pitch, kind of software, MVP
+   scope, and out of scope — not just the pitch and logistics. Do not proceed
+   until it returns a confirmed summary (see the hard gate in the root
+   `CLAUDE.md`). Every later stage uses that slug for `output/<slug>/` and
+   never derives its own.
 
 2. **Stack decision** — invoke the `stack-advisor` skill with the confirmed
    discovery summary. If stage 0 ran, the stack is already decided, so
@@ -66,8 +68,10 @@ and dumps everything at the end.
    team — Product Owner, QA engineer, Release Manager, story writer, code
    reviewer), and `.claude/skills/` (`/next-tasks`, `/validate-task`,
    `/ask-stakeholder`, `/suggest-features`, `/write-tests`,
-   `/plan-release`), plus a seeded `docs/BACKLOG.md`. Show the user the resulting tree and any manual
-   next steps (e.g. running an install) before finishing. The skill updates
+   `/plan-release`), plus a seeded `docs/BACKLOG.md`. The project gets its own
+   git repository and a local setting that keeps this toolkit's `CLAUDE.md`
+   out of its sessions. Show the user the resulting tree and any manual next
+   steps (e.g. running an install) before finishing. The skill updates
    `MEMORY.md` after scaffolding completes.
 
 ## Rules
@@ -99,12 +103,14 @@ Created in output/<slug>/:
   docs/MEMORY.md
   docs/BACKLOG.md    (if scaffolded — seeded, grows via /suggest-features)
   CLAUDE.md          (if scaffolded)
-  .claude/           (if scaffolded: agents/, skills/)
+  .claude/           (if scaffolded: agents/, skills/, settings.local.json)
   <source skeleton>  (if scaffolded, per ARCHITECTURE.md)
 ```
 
-If scaffolded, tell them to open Claude Code in `output/<slug>/` and start
-with `/next-tasks`.
+If scaffolded, tell them to copy `output/<slug>/` (including its `.git/` and
+`.claude/`) to wherever they keep their projects, open Claude Code there, and
+start with `/next-tasks`. Mention that opening it in place also works, because
+the generated local setting excludes this toolkit's `CLAUDE.md`.
 
 Remind the user this is a starting point that needs human review, not a
 finished product — PRD assumptions, architecture/design choices, task

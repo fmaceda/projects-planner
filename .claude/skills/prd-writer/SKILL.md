@@ -15,8 +15,8 @@ that skill first instead of proceeding.
 
 ## What to do
 
-1. Slugify the project name (from the discovery pitch/name) to determine
-   `output/<slug>/`.
+1. Use the slug from the confirmed discovery summary to determine
+   `output/<slug>/`. Don't derive a new one.
 2. Delegate to the `technical-writer` subagent via the Task tool, passing:
    - the confirmed discovery summary
    - the confirmed tech stack decision

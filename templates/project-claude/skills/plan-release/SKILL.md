@@ -1,6 +1,6 @@
 ---
 name: plan-release
-description: Have the Release Manager and Product Owner scope a release — all requirements and tasks — or check whether the project is ready to cut one. Writes docs/releases/<version>.md and adds the release's tasks to docs/TASKS.md after the user approves the scope.
+description: Have the Release Manager and Product Owner scope a release — all requirements and tasks — or check whether the project is ready to cut one. Writes docs/releases/<version>.md and adds the release's tasks to docs/TASKS.md and its test checklists to docs/TEST_PLAN.md after the user approves the scope.
 argument-hint: "[version | check]  (default: propose the next release; 'check' = is the planned release ready to cut?)"
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, Edit, Write, Task, Bash(git log:*), Bash(git status:*), Bash(git tag:*)
@@ -41,6 +41,9 @@ If the argument is `check`, go to **Readiness check** below; otherwise plan.
      `TASK-NNN` numbering and using the standard four checkboxes
      (Implement / Test / Review / Complete). Don't touch existing tasks or
      renumber anything.
+   - In `docs/TEST_PLAN.md`, add a section for each included `FEAT` item, in
+     the file's existing format, built from its acceptance criteria. Don't
+     invent behavior or change existing sections.
    - In `docs/BACKLOG.md`, set each included item's status to
      `Scheduled (<version>)`.
    - In `docs/MEMORY.md`, set Next Step to the first task of the release.

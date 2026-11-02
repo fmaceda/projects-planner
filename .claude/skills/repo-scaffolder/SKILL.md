@@ -1,6 +1,6 @@
 ---
 name: repo-scaffolder
-description: Generate the actual starter project directly in output/<project>/ (alongside docs/) — source folder layout, config manifests, README, .gitignore, basic CI, placeholder source files, plus the project's own Claude Code setup (CLAUDE.md, .claude/agents, .claude/skills for next-tasks, validate-task, ask-stakeholder) — from a confirmed tech stack, confirmed ARCHITECTURE.md/RULES.md/BEST_PRACTICES.md, and discovery notes on team size/repo preference. Use only after the full doc set has been confirmed, and only if the user has opted into scaffolding (it's optional, not automatic).
+description: Generate the actual starter project directly in output/<project>/ (alongside docs/) — its own git repository, source folder layout, config manifests, README, .gitignore, basic CI, placeholder source files, plus the project's own Claude Code setup (CLAUDE.md, .claude/agents, .claude/skills for next-tasks, validate-task, ask-stakeholder) — from a confirmed tech stack, confirmed ARCHITECTURE.md/RULES.md/BEST_PRACTICES.md, and discovery notes on team size/repo preference. Use only after the full doc set has been confirmed, and only if the user has opted into scaffolding (it's optional, not automatic).
 ---
 
 # Repo Scaffolder
@@ -35,6 +35,9 @@ every doc-writing stage has completed and the user has explicitly opted in
      `scaffold/` subfolder**; `output/<slug>/docs/` already exists there and
      must not be touched
    - the Claude config templates from step 1
+   - the absolute path of this toolkit's root `CLAUDE.md`, using forward
+     slashes and a drive letter on Windows (e.g.
+     `E:/path/to/toolkit/CLAUDE.md`), for the generated local setting
 3. The agent decides monorepo vs. polyrepo vs. single-repo based on project
    type and team size (not a default), and explains that choice in the
    generated README before writing the rest of the structure. Don't force
@@ -43,23 +46,27 @@ every doc-writing stage has completed and the user has explicitly opted in
    (`package.json`, `pyproject.toml`, etc.), README, `.gitignore`, a basic
    CI workflow file, and structured-but-empty source folders with a couple
    of placeholder files — a skeleton, not an implementation. **The folder
-   layout must match `ARCHITECTURE.md`'s Folder Structure section** — if a
-   reason to deviate turns up, reconcile it with the user rather than
-   silently diverging from the doc.
+   layout must match `ARCHITECTURE.md`'s Folder Structure section** — if the
+   agent reports a reason to deviate, reconcile it with the user here rather
+   than silently diverging from the doc.
 5. The agent generates the project's Claude setup: a filled-in `CLAUDE.md`
    (including real test/lint/typecheck/build commands that
    `/validate-task` will run), `.claude/agents/` (`story-writer`,
    `code-reviewer`, `product-owner`, `qa-engineer`, `release-manager` — the
    project's development team), and `.claude/skills/` (`next-tasks`,
    `validate-task`, `ask-stakeholder`, `suggest-features`, `write-tests`,
-   `plan-release`).
-6. **Before running any install or network-touching command** (`npm
-   install`, `pip install`, `git push`, etc.), the agent must tell the user
-   exactly what it's about to run and get explicit confirmation. Generating
-   manifest files is fine without asking; running them is not.
+   `plan-release`). It also runs `git init` in `output/<slug>/` and writes a
+   gitignored `.claude/settings.local.json` that excludes this toolkit's
+   `CLAUDE.md`, so the generated project's sessions don't load it, or this
+   toolkit's skills and agents, when opened in place.
+6. **Install and network-touching commands** (`npm install`, `pip install`,
+   `git push`, etc.): the agent never runs these. It generates the manifests
+   and lists the commands it recommends. Show the user exactly what would run,
+   and run a command yourself only after they give an explicit go-ahead.
 7. Verify before finishing: no `{{placeholder}}` remains anywhere under
-   `output/<slug>/` outside `docs/`, `docs/` is unchanged, and the generated
-   layout matches `ARCHITECTURE.md`.
+   `output/<slug>/` outside `docs/`, `docs/` is unchanged, the generated
+   layout matches `ARCHITECTURE.md`, `output/<slug>/.git/` exists, and
+   `.claude/settings.local.json` is ignored by git.
 8. After scaffolding, update `output/<slug>/docs/MEMORY.md` directly (this
    skill does this itself, not the `scaffolder` subagent, since `docs/` is
    outside the subagent's write scope): append "Project scaffolded (source
@@ -74,5 +81,5 @@ every doc-writing stage has completed and the user has explicitly opted in
 
 A tree view of what was created under `output/<slug>/` (docs plus
 everything new), the six project skills (slash commands) and five agents now available, and any manual
-next steps (e.g. "run `npm install` when ready", then open Claude Code in
-`output/<slug>/` and run `/next-tasks`).
+next steps (e.g. "run `npm install` when ready", then copy the project to
+where you keep your projects, open Claude Code there, and run `/next-tasks`).

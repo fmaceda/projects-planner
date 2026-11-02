@@ -46,8 +46,9 @@ one before working — don't rely on memory of them.
 
 ## Working agreements
 
-- Work one task at a time, in `docs/TASKS.md` order. Don't add scope that
-  isn't in the PRD MVP; if something seems missing, raise it
+- Work one task at a time, in `docs/TASKS.md` order. Stay within the task's
+  approved scope: the PRD MVP, or `docs/releases/<version>.md` for a task in a
+  `Release <version>` phase. If something seems missing, raise it
   (`/ask-stakeholder`) instead of building it.
 - Follow `docs/ARCHITECTURE.md`'s Folder Structure and Architectural Rules,
   and `docs/RULES.md`. New code must satisfy `docs/BEST_PRACTICES.md`.

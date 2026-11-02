@@ -13,8 +13,11 @@ Validate the implementation of a task. Arguments: `$ARGUMENTS`
 1. **Identify the task.** Use the given `TASK-ID`, else the Current Task in
    `docs/MEMORY.md`. Read its entry in `docs/TASKS.md` (including any
    `Story` / `Acceptance criteria` block from `/next-tasks`). If there is
-   none, derive criteria from `docs/PRD.md` and the matching
-   `docs/TEST_PLAN.md` section, and say you did.
+   none, derive criteria and say you did: for a task under a
+   `Phase N: Release <version>` heading, from `docs/releases/<version>.md` and
+   its `FEAT` entries in `docs/BACKLOG.md`; otherwise from `docs/PRD.md`. Use
+   the matching `docs/TEST_PLAN.md` section too. That source is the task's
+   **approved scope**.
 2. **Find what changed.** `git status` and `git diff` (plus `git log` for
    committed work on the branch). If the change set isn't obvious, or
    includes files unrelated to the task, ask the user which files belong to
@@ -29,10 +32,10 @@ Validate the implementation of a task. Arguments: `$ARGUMENTS`
    results: met / not met / can't verify, with evidence (`path:line` or test
    name). Also walk the task's checklist in `docs/TEST_PLAN.md`.
 5. **Code review.** Delegate to the `code-reviewer` subagent with the task ID,
-   changed files, and criteria. It reviews against
+   changed files, criteria, and approved-scope source. It reviews against
    `docs/BEST_PRACTICES.md` (citing BP-IDs), `docs/ARCHITECTURE.md` rules,
    `docs/RULES.md`, and `docs/SECURITY.md`.
-6. **Scope check.** Flag changes beyond the task or beyond the PRD MVP.
+6. **Scope check.** Flag changes beyond the task or its approved scope.
 
 ## Report
 
@@ -44,8 +47,14 @@ Give a verdict — **PASS**, **PASS WITH NOTES**, or **FAIL** — followed by:
   rule cited, and the fix.
 - Scope notes and any docs gaps (e.g. a missing best practice).
 
-Verdict rules: any `blocker` finding, failing check, or unmet criterion →
-FAIL. Only `minor`/`nit` findings → PASS WITH NOTES. Otherwise PASS.
+Verdict rules, applied in order:
+
+1. **FAIL** — any `blocker` finding, failing check, unmet criterion, or
+   applicable check that couldn't run (e.g. missing dependencies). Checks
+   listed as `n/a` don't count.
+2. **PASS WITH NOTES** — any `major`, `minor`, or `nit` finding, or any
+   criterion marked "can't verify".
+3. **PASS** — none of the above.
 
 ## After the report
 
@@ -57,6 +66,6 @@ Updates are automatic — don't ask first.
      boxes (and *Implement* if it isn't already ticked). Touch nothing else.
   2. In `docs/MEMORY.md`, move the task from Current Task to Completed, pull
      the next unfinished task from TASKS.md into Current Task, update Next
-     Step, and add any PASS WITH NOTES findings (and docs gaps) under Known
-     Issues, one line each.
+     Step, and add any PASS WITH NOTES findings, unverified criteria, and docs
+     gaps under Known Issues, one line each.
   3. Tell the user exactly what you changed.

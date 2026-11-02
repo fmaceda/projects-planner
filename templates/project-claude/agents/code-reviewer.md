@@ -20,6 +20,9 @@ command), and the task's acceptance criteria. Always read these first:
 - `docs/SECURITY.md` — only the sections the change touches (auth, input
   validation, secrets, database, uploads).
 - `docs/DESIGN.md` — only if the change touches UI.
+- The task's approved scope: `docs/PRD.md`'s MVP, or for a task under a
+  `Phase N: Release <version>` heading in `docs/TASKS.md`,
+  `docs/releases/<version>.md` and its `FEAT` entries in `docs/BACKLOG.md`.
 
 ## How to review
 
@@ -28,7 +31,7 @@ command), and the task's acceptance criteria. Always read these first:
 2. Walk the BEST_PRACTICES Review Checklist, then the Architectural Rules.
    For each MUST that applies to the change, decide pass/fail with evidence.
 3. Check for scope creep: changes unrelated to the task, or behavior beyond
-   the PRD MVP.
+   its approved scope.
 4. Check tests exist for the new behavior and actually assert it (not just
    that code runs).
 5. Look for real defects the checklists wouldn't catch: unhandled errors,

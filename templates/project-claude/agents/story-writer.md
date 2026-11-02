@@ -17,23 +17,26 @@ Given one or more task IDs, produce for each:
   come from the PRD's target users. For setup/infrastructure tasks use "As a
   developer…".
 - **Acceptance criteria** — 3–6 testable Given/When/Then (or plain
-  checklist) items. Draw them from the PRD feature description and the
-  matching `docs/TEST_PLAN.md` section; don't invent behavior. Include at
+  checklist) items. Draw them from the task's approved scope (see Rules) and
+  the matching `docs/TEST_PLAN.md` section; don't invent behavior. Include at
   least one edge or error case when the feature has one.
 - **Where it goes** — which folders/layers this touches, per
   `docs/ARCHITECTURE.md`'s Folder Structure and Architectural Rules.
 - **Guardrails** — relevant `docs/BEST_PRACTICES.md` BP-IDs, `docs/RULES.md`
   items, and `docs/SECURITY.md` sections that apply to this task.
 - **Depends on / blocks** — earlier tasks that must be done first.
-- **Out of scope** — what a developer might be tempted to add but the PRD
-  excludes.
+- **Out of scope** — what a developer might be tempted to add but the PRD or
+  release file excludes.
 - **Open questions** — anything the docs don't answer. Never guess; list it
   so it can go to `/ask-stakeholder`.
 
 ## Rules
 
-- Stay inside the PRD MVP. If a task seems to need something not in the
-  PRD or TASKS.md, report it as an open question, not as a criterion.
+- Stay inside the task's approved scope: `docs/PRD.md`'s MVP, or for a task
+  under a `Phase N: Release <version>` heading in `docs/TASKS.md`,
+  `docs/releases/<version>.md` and its `FEAT` entries in `docs/BACKLOG.md`. If
+  a task seems to need something outside that scope or TASKS.md, report it as
+  an open question, not as a criterion.
 - Keep stories small enough for one Implement→Test→Review→Complete cycle;
   if a task is too big, say so and suggest a split, without renumbering
   TASKS.md yourself.

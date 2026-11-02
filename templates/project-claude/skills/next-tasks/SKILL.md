@@ -13,7 +13,8 @@ the docs. Arguments: `$ARGUMENTS`
 
 1. **Read current state.** `docs/MEMORY.md` (current task, known issues),
    `docs/TASKS.md` (what's done, ordering), and `docs/PRD.md` (MVP and out of
-   scope).
+   scope). For a task under a `Phase N: Release <version>` heading, also read
+   `docs/releases/<version>.md` and its `FEAT` entries in `docs/BACKLOG.md`.
 2. **Pick the tasks.**
    - No argument → the next 3 unfinished tasks in TASKS.md order, starting
      with MEMORY.md's Current Task.
@@ -37,7 +38,8 @@ the docs. Arguments: `$ARGUMENTS`
 
 ## Rules
 
-- Stay within the PRD MVP. If the docs imply work that isn't in TASKS.md,
+- Stay within each task's approved scope: the PRD MVP, or the release file for
+  a task in a release phase. If the docs imply work that isn't in TASKS.md,
   flag it as a gap for the user; don't invent a task.
 - If every task is Complete, say so and point to `docs/MEMORY.md` /
   `docs/PRD.md` success criteria instead of making up more work.
