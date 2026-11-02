@@ -15,9 +15,9 @@ Focus (optional): `$ARGUMENTS`
    `docs/BACKLOG.md` (existing entries and their statuses — create it from the
    format in its header if missing), and skim `docs/PRD.md` goals/out of scope.
 2. **Ask the Product Owner.** Delegate to the `product-owner` subagent in
-   **Mode 2 — Proposing evolution**, passing the focus (if any) and telling it
-   to inspect the actual code and `git log`, not just the docs. It returns at
-   most 5 proposals.
+   **Mode 2 — Proposing evolution**, passing the focus (if any) and recent
+   `git log` output, and telling it to inspect the actual code, not just the
+   docs. It returns at most 5 proposals.
 3. **Present the proposals** clearly: title, type, why/value, requirements,
    acceptance criteria, effort estimate, risks, and any scope flags. Don't
    editorialize beyond the Product Owner's content, and don't hide an

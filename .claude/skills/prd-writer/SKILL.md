@@ -35,9 +35,8 @@ that skill first instead of proceeding.
 
 ## Notes
 
-- This can run in parallel with `architecture-writer`, `design-writer`,
-  `rules-writer`, `security-writer`, and `best-practices-writer` — all six only need the confirmed
-  discovery summary + stack, not each other's output.
+- This runs in the first wave, in parallel with `architecture-writer`. The
+  other core docs are written from the confirmed result.
 - `task-planner` depends on this document's Core Features / MVP section
   being confirmed — don't let it stay unconfirmed going into that stage.
 - File writes are scoped to `output/<slug>/docs/` — nothing outside it.

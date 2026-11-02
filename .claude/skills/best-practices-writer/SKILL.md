@@ -1,6 +1,6 @@
 ---
 name: best-practices-writer
-description: Write output/<project>/docs/BEST_PRACTICES.md — stack- and project-specific coding best practices with checkable IDs — from a confirmed discovery summary and confirmed tech stack, following templates/best-practices-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, design-writer, rules-writer, and security-writer. The generated project's /validate-task command uses this file for code review.
+description: Write output/<project>/docs/BEST_PRACTICES.md — stack- and project-specific coding best practices with checkable IDs — from the confirmed discovery summary, tech stack, PRD, and architecture, following templates/best-practices-template.md. Use after prd-writer and architecture-writer have confirmed results, alongside design-writer, rules-writer, and security-writer. The generated project's /validate-task command uses this file for code review.
 ---
 
 # Best Practices Writer
@@ -10,9 +10,9 @@ maintainable code with this stack, for this kind of product.
 
 ## Precondition
 
-Requires a **confirmed** discovery summary and a **confirmed** tech stack
-decision (see `discovery` and `stack-advisor`). If either is missing, run
-that skill first instead of proceeding.
+Requires a **confirmed** discovery summary, tech stack decision, `PRD.md`, and
+`ARCHITECTURE.md`. If any is missing, run that skill first instead of
+proceeding.
 
 ## What to do
 
@@ -22,6 +22,7 @@ that skill first instead of proceeding.
      anything that shapes the code: multi-tenancy, money, real-time,
      offline, public API, etc.)
    - the confirmed tech stack decision, with verified versions
+   - the paths of the confirmed `PRD.md` and `ARCHITECTURE.md`
    - the target path `output/<slug>/docs/BEST_PRACTICES.md`
    - `templates/best-practices-template.md` as the structure to follow
      exactly
@@ -40,9 +41,8 @@ that skill first instead of proceeding.
 
 ## Notes
 
-- This can run in parallel with `prd-writer`, `architecture-writer`,
-  `design-writer`, `rules-writer`, and `security-writer` — all six only need
-  the confirmed discovery summary + stack, not each other's output.
+- This runs in the second wave, in parallel with `design-writer`,
+  `rules-writer`, and `security-writer`.
 - `repo-scaffolder` depends on this document being confirmed: the code
   reviewer agent and `/validate-task` command it generates read it.
 - File writes are scoped to `output/<slug>/docs/` — nothing outside it.

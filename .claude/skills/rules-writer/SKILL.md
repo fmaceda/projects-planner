@@ -1,6 +1,6 @@
 ---
 name: rules-writer
-description: Write output/<project>/docs/RULES.md from a confirmed discovery summary and confirmed tech stack, following templates/rules-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, design-writer, security-writer, and best-practices-writer.
+description: Write output/<project>/docs/RULES.md from the confirmed discovery summary, tech stack, PRD, and architecture, following templates/rules-template.md. Use after prd-writer and architecture-writer have confirmed results, alongside design-writer, security-writer, and best-practices-writer.
 ---
 
 # Rules Writer
@@ -10,9 +10,9 @@ Produces the project's rule book: General, Before Coding, UI, Security
 
 ## Precondition
 
-Requires a **confirmed** discovery summary and a **confirmed** tech stack
-decision (see `discovery` and `stack-advisor`). If either is missing, run
-that skill first instead of proceeding.
+Requires a **confirmed** discovery summary, tech stack decision, `PRD.md`, and
+`ARCHITECTURE.md`. If any is missing, run that skill first instead of
+proceeding.
 
 ## What to do
 
@@ -20,6 +20,7 @@ that skill first instead of proceeding.
    **Rules** mode, passing:
    - the confirmed discovery summary
    - the confirmed tech stack decision
+   - the paths of the confirmed `PRD.md` and `ARCHITECTURE.md`
    - the target path `output/<slug>/docs/RULES.md`
    - `templates/rules-template.md` as the structure to follow exactly
 2. The agent writes short, enforceable rules tied to this project's actual
@@ -33,7 +34,6 @@ that skill first instead of proceeding.
 
 ## Notes
 
-- This can run in parallel with `prd-writer`, `architecture-writer`,
-  `design-writer`, `security-writer`, and `best-practices-writer` — all six
-  only need the confirmed discovery summary + stack, not each other's output.
+- This runs in the second wave, in parallel with `design-writer`,
+  `security-writer`, and `best-practices-writer`.
 - File writes are scoped to `output/<slug>/docs/` — nothing outside it.

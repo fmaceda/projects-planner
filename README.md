@@ -1,7 +1,7 @@
 # Project Genesis
 
 A self-contained [Claude Code](https://claude.com/claude-code) toolkit that
-turns a rough software idea into a confirmed, ten-document planning set —
+turns a rough software idea into a confirmed planning set —
 PRD, architecture, design system, dev rules, best practices, tasks, test
 plan, security considerations, a decisions log, and a living status file —
 and, optionally, a scaffolded starter project with its own Claude Code
@@ -13,24 +13,34 @@ skills and subagents that Claude Code uses to plan *your next* project.
 
 ## Quickstart
 
-1. Open this repo in Claude Code: `claude`
+You need [Node.js](https://nodejs.org) on your PATH for the guard hook that
+enforces stage order and file scopes. Without it, the guardrails fall back to
+instructions only.
+
+1. Open this repo in Claude Code: `claude`. Accept the workspace trust prompt.
 2. Run `/new-project`
 3. Answer a few short rounds of questions about your idea (the problem,
    target users, main outcome, MVP scope, what's out of scope, preferred
    stack if any, team size/timeline, constraints). Confirm the summary
    when asked.
 4. Review and confirm the recommended tech stack.
-5. Review the six core docs — PRD, architecture, design, rules, security,
-   and best practices — produced in parallel.
+5. Review the PRD and architecture, then design, rules, security, and best
+   practices, and settle any conflicts the consistency check finds.
 6. Review the task breakdown, then the test plan.
 7. Decide whether you also want a scaffolded starter repo, or just the
    docs.
+
+If a session ends partway, run `/resume-project` to continue from where you
+left off.
 
 Everything lands in `output/<slugified-project-name>/`:
 
 ```
 output/<project>/
+├── .genesis/state.json   # pipeline progress
 ├── docs/
+│   ├── DISCOVERY.md      # the confirmed discovery summary
+│   ├── STACK.md          # the confirmed tech stack
 │   ├── PRD.md            # WHAT + WHY
 │   ├── ARCHITECTURE.md   # HOW the app works
 │   ├── DESIGN.md         # how it should look and feel
@@ -48,8 +58,10 @@ output/<project>/
 ├── .claude/
 │   ├── agents/           # dev team: story-writer, code-reviewer, product-owner,
 │   │                     #   qa-engineer, release-manager
-│   └── skills/           # /next-tasks, /validate-task, /ask-stakeholder,
-│                         #   /suggest-features, /write-tests, /plan-release
+│   ├── skills/           # /next-tasks, /implement-task, /validate-task,
+│   │                     #   /ask-stakeholder, /suggest-features, /write-tests,
+│   │                     #   /plan-release
+│   └── settings.json     # allows local checks; asks before installs and pushes
 ├── README.md, .gitignore, manifests, CI
 └── <source folders>      # layout matches ARCHITECTURE.md
 ```
@@ -59,6 +71,8 @@ where you keep your projects, open Claude Code there, and use:
 
 - `/next-tasks [N | TASK-ID]` — turn the next tasks in `docs/TASKS.md` into
   user stories with acceptance criteria.
+- `/implement-task [TASK-ID]` — build one task with its tests, or fix what a
+  failed validation found.
 - `/validate-task [TASK-ID]` — check a task's work: acceptance criteria,
   tests/lint, and a code review against `docs/BEST_PRACTICES.md`.
 - `/ask-stakeholder <question>` — ask the Product Owner a domain question;
@@ -90,35 +104,38 @@ review or adjust before moving on:
 
 1. **Discovery** — an adaptive interview (small batches of questions, not a
    fixed questionnaire) that produces a summary you must explicitly
-   confirm. Nothing else runs until you do.
+   confirm, saved to `DISCOVERY.md`. Nothing else runs until you do. If you
+   start from a stack with no idea yet, `idea-generator` proposes concepts first.
 2. **Stack advisor** — recommends a tech stack (or validates one you
    already have in mind), always with at least one alternative and
-   current-version verification via web search, then logs the decision to
-   `DECISIONS.md`.
-3. **Six core docs, in parallel** — `PRD.md`, `ARCHITECTURE.md`,
-   `DESIGN.md`, `RULES.md`, `SECURITY.md`, and `BEST_PRACTICES.md`, since
-   all six only need the confirmed discovery summary + stack, not each
-   other.
-4. **Task planner** — breaks the confirmed PRD + architecture into
+   current-version verification via web search, then saves it to `STACK.md`
+   and logs the decision to `DECISIONS.md`.
+3. **Core docs, in two waves** — `PRD.md` and `ARCHITECTURE.md` first. Once
+   you've confirmed those, `DESIGN.md`, `RULES.md`, `SECURITY.md`, and
+   `BEST_PRACTICES.md` are written from them.
+4. **Consistency check** — compares the docs and brings you any conflicts to
+   decide, before tasks are built on them. It runs again after the test plan.
+5. **Task planner** — breaks the six core docs into
    `TASKS.md`, a phased, sequential list where each task tracks through
    Implement → Test → Review → Complete, and seeds `MEMORY.md`.
-5. **Test planner** — writes `TEST_PLAN.md`, a per-feature checklist
+6. **Test planner** — writes `TEST_PLAN.md`, a per-feature checklist
    defining what "working" actually means, scoped to what's in `TASKS.md`.
-6. **Repo scaffolder** *(optional)* — generates the project directly into
+7. **Repo scaffolder** *(optional)* — generates the project directly into
    `output/<project>/` next to `docs/`: an actual folder/file skeleton
    (manifests, README, CI, placeholder source files) matching
    `ARCHITECTURE.md`'s folder structure, sized to the project — no
    monorepo tooling forced onto a weekend project — plus the project's own
    Claude setup (`CLAUDE.md`, a small dev team of subagents — Product Owner,
    QA engineer, Release Manager, plus story writer and code reviewer — and
-   the six skills above). Never runs an install or
+   the seven skills above). Never runs an install or
    any network-touching command without asking first.
 
-You can also invoke any individual skill (`discovery`, `stack-advisor`,
-`prd-writer`, `architecture-writer`, `design-writer`, `rules-writer`,
-`security-writer`, `best-practices-writer`, `task-planner`, `test-planner`, `repo-scaffolder`) if
-you just want one piece — each states its own precondition and will tell
-you if an earlier stage needs to run first.
+You can also invoke any individual skill (`idea-generator`, `discovery`,
+`stack-advisor`, `prd-writer`, `architecture-writer`, `design-writer`,
+`rules-writer`, `security-writer`, `best-practices-writer`, `consistency-check`,
+`task-planner`, `test-planner`, `repo-scaffolder`) if you just want one piece —
+each states its own precondition and will tell you if an earlier stage needs to
+run first, and a hook blocks writes whose prerequisites aren't recorded.
 
 ## Repo layout
 
@@ -126,7 +143,11 @@ you if an earlier stage needs to run first.
 CLAUDE.md                  Claude Code's own operating instructions for this repo
 README.md                  this file
 .claude/
+├── settings.json          registers the guard hook
+├── hooks/
+│   └── guard-pipeline.js  enforces stage order, file scopes, scaffolder commands
 ├── skills/                one directory per skill, each with a SKILL.md
+│   ├── idea-generator/
 │   ├── discovery/
 │   ├── stack-advisor/
 │   ├── prd-writer/
@@ -135,9 +156,11 @@ README.md                  this file
 │   ├── rules-writer/
 │   ├── security-writer/
 │   ├── best-practices-writer/
+│   ├── consistency-check/
 │   ├── task-planner/
 │   ├── test-planner/
 │   ├── repo-scaffolder/
+│   ├── resume-project/    continues an interrupted run
 │   └── new-project/       orchestrator — entry point for /new-project
 └── agents/                the personas skills delegate to (discovery runs in
     │                      the main conversation, so it has no agent)
@@ -146,6 +169,7 @@ README.md                  this file
     ├── technical-writer.md
     ├── ux-designer.md
     ├── standards-keeper.md
+    ├── doc-reviewer.md
     ├── task-planner.md
     ├── qa-planner.md
     └── scaffolder.md
@@ -160,11 +184,14 @@ output/                    generated projects land here (gitignored)
 - Discovery must complete and be explicitly confirmed before any
   doc-writing or scaffolding skill runs, and must capture the problem,
   users, main outcome, MVP, and out-of-scope — not just the pitch.
-- Later docs respect dependency order: `task-planner` needs confirmed
-  `PRD.md` + `ARCHITECTURE.md`; `test-planner` needs confirmed `TASKS.md`;
+- Later docs respect dependency order: design, rules, security, and best
+  practices need confirmed `PRD.md` + `ARCHITECTURE.md`; `task-planner` needs
+  all six core docs; `test-planner` needs confirmed `TASKS.md`;
   `repo-scaffolder` needs confirmed `ARCHITECTURE.md` + `RULES.md` +
-  `BEST_PRACTICES.md`.
-- All generated files stay inside `output/` — nothing is written elsewhere.
+  `BEST_PRACTICES.md`. A hook enforces this order from recorded state. It
+  confirms a stage was recorded, not that you approved it, so keep reviewing.
+- All generated files stay inside `output/`, and each subagent can only write
+  the files it owns; the hook enforces both.
 - Assumptions made in the absence of a real answer are flagged inline in
   generated docs (`> **Assumption:** ...`) so you can spot and fix them
   fast.

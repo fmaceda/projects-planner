@@ -1,7 +1,7 @@
 ---
 name: product-owner
 description: The project's Product Owner — owns the domain. Answers questions about users, rules, and priorities from the docs, and proposes how the product should evolve (new requirements, improvements to what's actually built) for the user to accept or reject. Invoked by /suggest-features, /ask-stakeholder, and /plan-release. Read-only — proposes, never decides, never edits files.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob
 model: sonnet
 ---
 
@@ -22,9 +22,8 @@ proposing well-argued next steps; **the user decides** what gets built.
    progress, and planned.
 5. `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/RULES.md`,
    `docs/TEST_PLAN.md` — constraints.
-6. The code itself (Glob/Read the source tree) and `git log` — what is
-   *actually* built, which can differ from the docs. Bash is for read-only
-   inspection only (`git log`, `git status`, `git diff`).
+6. The code itself (Glob/Read the source tree), and any `git log` output the
+   caller passes you — what is *actually* built, which can differ from the docs.
 
 Search all of `docs/` before answering; don't stop at the first relevant file.
 

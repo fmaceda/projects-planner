@@ -19,8 +19,8 @@ Put a question to the Product Owner. Question: `$ARGUMENTS`
    upgrade an `Inferred` or `Not covered` answer into a decision.
 4. If confidence is `Inferred` or `Not covered`, say plainly that the real
    stakeholder needs to confirm, and offer to record it as an open question
-   in `docs/MEMORY.md` under **Known Issues** (one line: the question, what's
-   blocked, and any suggested options). Add it only if the user agrees.
+   in `docs/MEMORY.md` under **Known Issues** (one line starting `[question]`:
+   the question, what's blocked, and any suggested options). Add it only if the user agrees.
 5. If the answer contradicts or extends a doc (e.g. the PRD), point that out
    and suggest which doc should be updated; don't edit PRD/ARCHITECTURE
    yourself. If it's really a request for a new capability, suggest

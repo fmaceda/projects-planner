@@ -1,6 +1,6 @@
 ---
 name: task-planner
-description: Write output/<project>/docs/TASKS.md and seed output/<project>/docs/MEMORY.md from a confirmed PRD and confirmed Architecture, following templates/tasks-template.md and templates/memory-template.md. Use after prd-writer and architecture-writer have both produced confirmed results.
+description: Write output/<project>/docs/TASKS.md and seed output/<project>/docs/MEMORY.md from the six confirmed core docs, following templates/tasks-template.md and templates/memory-template.md. Use after all six core docs and their consistency check are confirmed.
 ---
 
 # Task Planner
@@ -10,16 +10,18 @@ project's living status file.
 
 ## Precondition
 
-Requires a **confirmed** `PRD.md` and a **confirmed** `ARCHITECTURE.md`
-(see `prd-writer` and `architecture-writer`). `design-writer`,
-`rules-writer`, and `security-writer` do not need to be confirmed first —
-they run in parallel with this stage's inputs but aren't inputs to it.
+Requires **confirmed** `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `RULES.md`,
+`SECURITY.md`, and `BEST_PRACTICES.md`. All six are inputs: requirements in the
+last four need tasks too, or they get missed. If any is missing, run that skill
+first instead of proceeding.
 
 ## What to do
 
 1. Delegate to the `task-planner` subagent via the Task tool, passing:
    - the confirmed PRD (specifically its Core Features / MVP section)
    - the confirmed Architecture (specifically its layers/folder structure)
+   - the paths of the confirmed `DESIGN.md`, `RULES.md`, `SECURITY.md`, and
+     `BEST_PRACTICES.md`
    - the target paths `output/<slug>/docs/TASKS.md` and
      `output/<slug>/docs/MEMORY.md`
    - `templates/tasks-template.md` and `templates/memory-template.md` as

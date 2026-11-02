@@ -34,7 +34,8 @@ the docs. Arguments: `$ARGUMENTS`
    `docs/TASKS.md` beneath its task as a `**Story:**` / `**Acceptance
    criteria:**` block (so `/validate-task` can check against it later).
    Only edit TASKS.md after the user says yes, and only add those blocks —
-   never reorder, renumber, or tick checkboxes.
+   never reorder, renumber, or tick checkboxes. Then suggest
+   `/implement-task <TASK-ID>` for the first one.
 
 ## Rules
 

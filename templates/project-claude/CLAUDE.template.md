@@ -13,6 +13,8 @@
 Planning docs live in `docs/` and are the source of truth. Read the relevant
 one before working — don't rely on memory of them.
 
+Current status: @docs/MEMORY.md
+
 | Doc | Read it for |
 |---|---|
 | `docs/PRD.md` | What and why; the **MVP baseline**; what is out of scope |
@@ -61,8 +63,12 @@ one before working — don't rely on memory of them.
 
 ## Project skills (in `.claude/skills/`, invoked as slash commands)
 
+The everyday loop is `/next-tasks`, then `/implement-task`, then `/validate-task`.
+
 - `/next-tasks [N | TASK-ID]` — turn the next unfinished tasks into user
   stories with acceptance criteria, derived from the docs.
+- `/implement-task [TASK-ID]` — build one task with its tests, or fix what a
+  failed validation found.
 - `/validate-task [TASK-ID]` — verify a task's work: acceptance criteria,
   tests/lint, and a code review against `docs/BEST_PRACTICES.md`.
 - `/ask-stakeholder <question>` — ask the Product Owner a domain question
@@ -80,7 +86,7 @@ one before working — don't rely on memory of them.
 
 - `story-writer` — drafts stories/acceptance criteria from the docs.
 - `code-reviewer` — reviews a diff against BEST_PRACTICES, RULES,
-  ARCHITECTURE, and SECURITY.
+  ARCHITECTURE, and SECURITY. Read-only.
 - `product-owner` — owns the domain; answers questions and proposes how the
   product should evolve. Suggests; never decides scope.
 - `qa-engineer` — writes unit/integration/e2e tests; touches only test files.

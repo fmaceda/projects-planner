@@ -1,6 +1,6 @@
 ---
 name: repo-scaffolder
-description: Generate the actual starter project directly in output/<project>/ (alongside docs/) — its own git repository, source folder layout, config manifests, README, .gitignore, basic CI, placeholder source files, plus the project's own Claude Code setup (CLAUDE.md, .claude/agents, .claude/skills for next-tasks, validate-task, ask-stakeholder) — from a confirmed tech stack, confirmed ARCHITECTURE.md/RULES.md/BEST_PRACTICES.md, and discovery notes on team size/repo preference. Use only after the full doc set has been confirmed, and only if the user has opted into scaffolding (it's optional, not automatic).
+description: Generate the actual starter project directly in output/<project>/ (alongside docs/) — its own git repository, source folder layout, config manifests, README, .gitignore, basic CI, placeholder source files, plus the project's own Claude Code setup (CLAUDE.md, .claude/settings.json, .claude/agents, .claude/skills) — from a confirmed tech stack, confirmed ARCHITECTURE.md/RULES.md/BEST_PRACTICES.md, and discovery notes on team size/repo preference. Use only after the full doc set has been confirmed, and only if the user has opted into scaffolding (it's optional, not automatic).
 ---
 
 # Repo Scaffolder
@@ -16,13 +16,15 @@ Requires a **confirmed** tech stack, a **confirmed** `ARCHITECTURE.md`,
 size, repo-shape preference, kind of software). This normally runs after
 every doc-writing stage has completed and the user has explicitly opted in
 ("generate the repo skeleton now too, or just the docs?" — see
-`new-project`). Do not run this unprompted.
+`new-project`). Do not run this unprompted. Record `scaffold-opted-in` in
+`output/<slug>/.genesis/state.json` first; a hook blocks the scaffold's writes
+until it's there.
 
 ## What to do
 
 1. Read the Claude config templates under `templates/project-claude/`
-   (`CLAUDE.template.md`, `agents/*.md`, `skills/*/SKILL.md`) so their content
-   can be handed to the agent.
+   (`CLAUDE.template.md`, `settings.template.json`, `agents/*.md`,
+   `skills/*/SKILL.md`) so their content can be handed to the agent.
 2. Delegate to the `scaffolder` subagent via the Task tool, passing:
    - the confirmed tech stack
    - the confirmed `ARCHITECTURE.md` (folder structure and architectural
@@ -51,11 +53,12 @@ every doc-writing stage has completed and the user has explicitly opted in
    than silently diverging from the doc.
 5. The agent generates the project's Claude setup: a filled-in `CLAUDE.md`
    (including real test/lint/typecheck/build commands that
-   `/validate-task` will run), `.claude/agents/` (`story-writer`,
-   `code-reviewer`, `product-owner`, `qa-engineer`, `release-manager` — the
-   project's development team), and `.claude/skills/` (`next-tasks`,
-   `validate-task`, `ask-stakeholder`, `suggest-features`, `write-tests`,
-   `plan-release`). It also runs `git init` in `output/<slug>/` and writes a
+   `/validate-task` will run), a `.claude/settings.json` that allows those local
+   check commands and asks before installs and pushes, `.claude/agents/`
+   (`story-writer`, `code-reviewer`, `product-owner`, `qa-engineer`,
+   `release-manager` — the project's development team), and `.claude/skills/`
+   (`next-tasks`, `implement-task`, `validate-task`, `ask-stakeholder`,
+   `suggest-features`, `write-tests`, `plan-release`). It also runs `git init` in `output/<slug>/` and writes a
    gitignored `.claude/settings.local.json` that excludes this toolkit's
    `CLAUDE.md`, so the generated project's sessions don't load it, or this
    toolkit's skills and agents, when opened in place.
@@ -65,8 +68,9 @@ every doc-writing stage has completed and the user has explicitly opted in
    and run a command yourself only after they give an explicit go-ahead.
 7. Verify before finishing: no `{{placeholder}}` remains anywhere under
    `output/<slug>/` outside `docs/`, `docs/` is unchanged, the generated
-   layout matches `ARCHITECTURE.md`, `output/<slug>/.git/` exists, and
-   `.claude/settings.local.json` is ignored by git.
+   layout matches `ARCHITECTURE.md`, `output/<slug>/.git/` exists,
+   `.claude/settings.json` is valid JSON and not ignored by git, and
+   `.claude/settings.local.json` and `.genesis/` are ignored by git.
 8. After scaffolding, update `output/<slug>/docs/MEMORY.md` directly (this
    skill does this itself, not the `scaffolder` subagent, since `docs/` is
    outside the subagent's write scope): append "Project scaffolded (source
@@ -75,11 +79,12 @@ every doc-writing stage has completed and the user has explicitly opted in
    Also seed `output/<slug>/docs/BACKLOG.md` from
    `templates/backlog-template.md` (project name filled in, no entries) —
    the Product Owner and Release Manager skills build on it. Don't create
-   `docs/releases/`; `/plan-release` makes it on first use.
+   `docs/releases/`; `/plan-release` makes it on first use. Record `scaffolded`
+   in `.genesis/state.json`.
 
 ## Output
 
 A tree view of what was created under `output/<slug>/` (docs plus
-everything new), the six project skills (slash commands) and five agents now available, and any manual
+everything new), the seven project skills (slash commands) and five agents now available, and any manual
 next steps (e.g. "run `npm install` when ready", then copy the project to
 where you keep your projects, open Claude Code there, and run `/next-tasks`).

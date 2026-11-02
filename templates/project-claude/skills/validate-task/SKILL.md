@@ -32,7 +32,7 @@ Validate the implementation of a task. Arguments: `$ARGUMENTS`
    results: met / not met / can't verify, with evidence (`path:line` or test
    name). Also walk the task's checklist in `docs/TEST_PLAN.md`.
 5. **Code review.** Delegate to the `code-reviewer` subagent with the task ID,
-   changed files, criteria, and approved-scope source. It reviews against
+   changed files, the diff, criteria, and approved-scope source. It reviews against
    `docs/BEST_PRACTICES.md` (citing BP-IDs), `docs/ARCHITECTURE.md` rules,
    `docs/RULES.md`, and `docs/SECURITY.md`.
 6. **Scope check.** Flag changes beyond the task or its approved scope.
@@ -60,12 +60,17 @@ Verdict rules, applied in order:
 
 Updates are automatic — don't ask first.
 
-- **FAIL:** change nothing. List the fixes needed and stop.
+- **FAIL:** don't touch `docs/TASKS.md`. Add each thing to fix to `docs/MEMORY.md`
+  Known Issues, one line each with its severity and task ID (e.g.
+  `[blocker] TASK-007: ...`), replacing older entries from the same task. List
+  the fixes and suggest `/implement-task <TASK-ID>`, which works from those
+  entries.
 - **PASS / PASS WITH NOTES:**
   1. In `docs/TASKS.md`, tick the task's *Test*, *Review*, and *Complete*
      boxes (and *Implement* if it isn't already ticked). Touch nothing else.
   2. In `docs/MEMORY.md`, move the task from Current Task to Completed, pull
      the next unfinished task from TASKS.md into Current Task, update Next
-     Step, and add any PASS WITH NOTES findings, unverified criteria, and docs
-     gaps under Known Issues, one line each.
+     Step, remove this task's entries that are now fixed, and add any PASS WITH
+     NOTES findings, unverified criteria, and docs gaps under Known Issues, one
+     line each with its severity.
   3. Tell the user exactly what you changed.

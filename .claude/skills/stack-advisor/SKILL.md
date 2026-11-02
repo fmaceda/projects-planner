@@ -10,8 +10,9 @@ Turns a confirmed discovery summary into a confirmed tech stack decision.
 ## Precondition
 
 Requires a **confirmed** discovery summary (see the `discovery` skill and
-the hard gate in the root `CLAUDE.md`). If one isn't present in the
-conversation, run `discovery` first instead of proceeding.
+the hard gate in the root `CLAUDE.md`), in the conversation or in
+`output/<slug>/docs/DISCOVERY.md`. If neither exists, run `discovery` first
+instead of proceeding.
 
 ## What to do
 
@@ -36,11 +37,13 @@ with the confirmation handled here in the main conversation between them.
 4. Show the user the proposal and ask them to confirm or adjust it. If they
    ask for changes that need new research, invoke the Propose phase again with
    their feedback. Apply small adjustments yourself and confirm the result.
-5. Once confirmed, invoke `solutions-architect` again in its **Record** phase,
-   passing the confirmed stack, the alternatives and reasons from the proposal,
-   any adjustments the user made, and the slug from the discovery summary. It
-   writes `output/<slug>/docs/DECISIONS.md` following
-   `templates/decisions-template.md` — this is the stack decision's permanent
+5. Once confirmed, add `stack` to `confirmed` in
+   `output/<slug>/.genesis/state.json`, then invoke `solutions-architect` again
+   in its **Record** phase, passing the confirmed stack, the alternatives and
+   reasons from the proposal, any adjustments the user made, and the slug from
+   the discovery summary. It writes `output/<slug>/docs/STACK.md` following
+   `templates/tech-stack-template.md`, and `output/<slug>/docs/DECISIONS.md`
+   following `templates/decisions-template.md` — the stack decision's permanent
    record, including the alternatives considered and trade-offs accepted.
 6. Do not proceed to `prd-writer`, `architecture-writer`, `design-writer`,
    `rules-writer`, `security-writer`, `best-practices-writer`, `task-planner`,
@@ -49,6 +52,6 @@ with the confirmation handled here in the main conversation between them.
 
 ## Output
 
-The confirmed stack decision, in the `tech-stack-template.md` shape, handed
-forward to whichever skill invoked `stack-advisor`, plus a written
-`DECISIONS.md` in `output/<slug>/docs/`.
+The confirmed stack decision, handed forward to whichever skill invoked
+`stack-advisor`, plus written `STACK.md` and `DECISIONS.md` files in
+`output/<slug>/docs/`.

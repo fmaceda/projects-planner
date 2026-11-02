@@ -34,10 +34,8 @@ that skill first instead of proceeding.
 
 ## Notes
 
-- This can run in parallel with `prd-writer`, `design-writer`,
-  `rules-writer`, `security-writer`, and `best-practices-writer` — all six
-  only need the confirmed
-  discovery summary + stack, not each other's output.
+- This runs in the first wave, in parallel with `prd-writer`. The other core
+  docs are written from the confirmed result.
 - `task-planner` and `repo-scaffolder` both depend on this document being
   confirmed (task phases follow its layers; the scaffold's folder layout
   must match its Folder Structure section) — don't let it stay unconfirmed

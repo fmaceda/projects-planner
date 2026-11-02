@@ -13,7 +13,8 @@
 - `/suggest-features` adds proposals here (the Product Owner suggests; the
   user decides — nothing becomes Accepted without an explicit yes).
 - `/plan-release` schedules Accepted items into a release and records the
-  release in `docs/releases/`.
+  release in `docs/releases/`. It also adds defects from `docs/MEMORY.md` Known
+  Issues here when you choose to fix them in a release.
 - Never delete an entry; change its status. Rejected entries stay so the same
   idea isn't re-proposed without a reason.
 - IDs are `FEAT-001`, `FEAT-002`, … in the order they were proposed.
@@ -26,7 +27,7 @@
 
 ### FEAT-001: {{Title}}
 
-- **Type:** new feature | improvement | gap
+- **Type:** new feature | improvement | gap | defect
 - **Status:** Proposed
 - **Proposed on:** {{date}}
 - **Why / user value:** {{problem it solves, for which user, tied to PRD

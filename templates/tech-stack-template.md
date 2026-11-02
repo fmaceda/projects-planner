@@ -6,10 +6,10 @@
   copied blindly from stack-presets.yaml.
 
   This shape is used to present the recommendation to the user for
-  confirmation in-conversation. It is not written to disk as its own file
-  — once confirmed, the stack decision is restated in ARCHITECTURE.md's
-  Technologies section, and the decision + alternatives are logged in
-  DECISIONS.md.
+  confirmation in-conversation. Once confirmed, it is written to
+  docs/STACK.md so later stages and new sessions can read it. The stack is
+  also restated in ARCHITECTURE.md's Technologies section, and the decision
+  + alternatives are logged in DECISIONS.md.
 -->
 
 # Tech Stack — {{Project Name}}

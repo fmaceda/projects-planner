@@ -77,7 +77,7 @@ The slug is set once, here. Every later stage uses it as-is for
    folder, which can overwrite its existing files. Don't reuse it without a
    clear yes.
 
-Discovery itself writes no files.
+Write no files until the user confirms the summary.
 
 ## Confirm the summary
 
@@ -101,6 +101,19 @@ equivalent affirmation to the summary, or specific corrections followed by
 confirmation of the corrected version). See the root `CLAUDE.md` for why this
 gate exists.
 
-Once confirmed, this skill's job is done. Hand the confirmed summary forward
-as-is to whichever skill invoked `discovery` (typically `new-project`, though
-`discovery` can also be triggered standalone).
+## Once confirmed
+
+1. Write the confirmed summary to `output/<slug>/docs/DISCOVERY.md`, following
+   `templates/discovery-template.md`.
+2. Write `output/<slug>/.genesis/state.json`, or add to it if the user agreed to
+   reuse the folder:
+
+   ```json
+   { "slug": "<slug>", "confirmed": ["discovery"] }
+   ```
+
+   A hook reads this file and blocks later stages until their prerequisites are
+   listed. Add a stage only after the user has confirmed it.
+3. Hand the confirmed summary forward as-is to whichever skill invoked
+   `discovery` (typically `new-project`, though `discovery` can also be
+   triggered standalone).

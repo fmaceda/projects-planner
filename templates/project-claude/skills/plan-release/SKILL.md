@@ -14,15 +14,21 @@ If the argument is `check`, go to **Readiness check** below; otherwise plan.
 
 1. **Read state.** `docs/BACKLOG.md` (Accepted items not yet released),
    `docs/TASKS.md`, `docs/MEMORY.md`, `docs/PRD.md` (goal, MVP, success
-   criteria), and any existing `docs/releases/*.md`. If there are no Accepted
-   backlog items and no unfinished MVP tasks, say there is nothing to release
-   and suggest `/suggest-features`.
-2. **Product Owner first.** Delegate to the `product-owner` subagent: rank the
-   Accepted items by user value and flag dependencies or conflicts with what is
-   built. (Agents can't talk to each other; you carry its output forward.)
+   criteria), and any existing `docs/releases/*.md`.
+   Also list defects in `docs/MEMORY.md` Known Issues and ask which to fix in
+   this release. For each one the user picks, add a `docs/BACKLOG.md` entry with
+   type `defect` and status `Accepted`, the next free `FEAT-NNN`, and its
+   expected behavior as requirements. Other defects stay in Known Issues.
+   If there are then no Accepted backlog items and no unfinished MVP tasks, say
+   there is nothing to release and suggest `/suggest-features`.
+2. **Product Owner first.** Delegate to the `product-owner` subagent, passing
+   recent `git log` output: rank the Accepted items by user value and flag
+   dependencies or conflicts with what is built. (Agents can't talk to each
+   other; you carry its output forward.)
 3. **Release Manager next.** Delegate to the `release-manager` subagent in
    **Mode 1 — Scope a release**, passing the Product Owner's ranking, the task
-   state, and the requested version (if given). It proposes: version + reason,
+   state, `git log` and `git tag -l` output, and the requested version (if
+   given). It proposes: version + reason,
    release goal, Must/Should/Could scope with `FEAT`/`TASK` IDs, new tasks
    drafted in dependency order, excluded items with reasons, risks, and cut
    criteria.
@@ -48,7 +54,7 @@ If the argument is `check`, go to **Readiness check** below; otherwise plan.
      `Scheduled (<version>)`.
    - In `docs/MEMORY.md`, set Next Step to the first task of the release.
 6. **Summarize** what was written and suggest `/next-tasks` to turn the first
-   tasks into stories.
+   tasks into stories, then `/implement-task` to build them.
 
 ## Readiness check (`/plan-release check`)
 
@@ -59,7 +65,7 @@ If the argument is `check`, go to **Readiness check** below; otherwise plan.
    network commands without asking; ask whether to run the audit.
 3. Delegate to the `release-manager` subagent in **Mode 2 — Readiness
    check**, passing the release file, the task state, `docs/MEMORY.md` Known
-   Issues, and the check results.
+   Issues, `git status` and `git log` output, and the check results.
 4. Present the verdict — **GO**, **GO WITH CONDITIONS**, or **NO-GO** — with
    evidence and, for each blocker, the smallest action that clears it.
 5. If **GO** (or the user accepts the conditions), update the release file's

@@ -31,9 +31,11 @@ Have QA write tests. Arguments: `$ARGUMENTS`
    weakened. Ask the agent to revise if not.
 5. **Report** to the user: files added, case table, run results, defects, gaps.
 6. **Record defects.** If the tests exposed real defects in production code,
-   add each as a one-line item under **Known Issues** in `docs/MEMORY.md`
-   (test name, expected vs actual, location). Don't fix production code here;
-   suggest `/validate-task` or a fix task. Don't tick any `TASKS.md` boxes.
+   add each as a one-line item under **Known Issues** in `docs/MEMORY.md`,
+   starting with its severity and task ID if there is one (test name, expected
+   vs actual, location). Don't fix production code here; suggest
+   `/implement-task` for the current task, or `/plan-release` for a defect in
+   shipped work. Don't tick any `TASKS.md` boxes.
 
 ## Rules
 

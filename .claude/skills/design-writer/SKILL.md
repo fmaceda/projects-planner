@@ -1,6 +1,6 @@
 ---
 name: design-writer
-description: Write output/<project>/docs/DESIGN.md from a confirmed discovery summary and confirmed tech stack, following templates/design-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, rules-writer, security-writer, and best-practices-writer.
+description: Write output/<project>/docs/DESIGN.md from the confirmed discovery summary, tech stack, PRD, and architecture, following templates/design-template.md. Use after prd-writer and architecture-writer have confirmed results, alongside rules-writer, security-writer, and best-practices-writer.
 ---
 
 # Design Writer
@@ -10,15 +10,16 @@ components, and UX requirements.
 
 ## Precondition
 
-Requires a **confirmed** discovery summary and a **confirmed** tech stack
-decision (see `discovery` and `stack-advisor`). If either is missing, run
-that skill first instead of proceeding.
+Requires a **confirmed** discovery summary, tech stack decision, `PRD.md`, and
+`ARCHITECTURE.md`. If any is missing, run that skill first instead of
+proceeding.
 
 ## What to do
 
 1. Delegate to the `ux-designer` subagent via the Task tool, passing:
    - the confirmed discovery summary
    - the confirmed tech stack decision
+   - the paths of the confirmed `PRD.md` and `ARCHITECTURE.md`
    - the target path `output/<slug>/docs/DESIGN.md`
    - `templates/design-template.md` as the structure to follow exactly
 2. The agent produces design principles tied to the actual product/users
@@ -30,10 +31,11 @@ that skill first instead of proceeding.
 
 ## Notes
 
-- This can run in parallel with `prd-writer`, `architecture-writer`,
-  `rules-writer`, `security-writer`, and `best-practices-writer` — all six
-  only need the confirmed
-  discovery summary + stack, not each other's output.
+- This runs in the second wave, in parallel with `rules-writer`,
+  `security-writer`, and `best-practices-writer`.
+- For software with no graphical UI, such as a CLI or backend, adapt the
+  template to what the product really has, and mark what doesn't apply as "not
+  applicable" instead of inventing a visual system.
 - If discovery didn't surface brand guidelines or a reference product, the
   agent should choose a neutral placeholder system and flag it as an
   assumption, not invent one and present it as given.

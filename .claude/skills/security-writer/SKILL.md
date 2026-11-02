@@ -1,6 +1,6 @@
 ---
 name: security-writer
-description: Write output/<project>/docs/SECURITY.md from a confirmed discovery summary and confirmed tech stack, following templates/security-template.md. Use after stack-advisor has produced a confirmed result, alongside prd-writer, architecture-writer, design-writer, rules-writer, and best-practices-writer.
+description: Write output/<project>/docs/SECURITY.md from the confirmed discovery summary, tech stack, PRD, and architecture, following templates/security-template.md. Use after prd-writer and architecture-writer have confirmed results, alongside design-writer, rules-writer, and best-practices-writer.
 ---
 
 # Security Writer
@@ -11,9 +11,9 @@ uploads.
 
 ## Precondition
 
-Requires a **confirmed** discovery summary and a **confirmed** tech stack
-decision (see `discovery` and `stack-advisor`). If either is missing, run
-that skill first instead of proceeding.
+Requires a **confirmed** discovery summary, tech stack decision, `PRD.md`, and
+`ARCHITECTURE.md`. If any is missing, run that skill first instead of
+proceeding.
 
 ## What to do
 
@@ -21,6 +21,7 @@ that skill first instead of proceeding.
    **Security** mode, passing:
    - the confirmed discovery summary
    - the confirmed tech stack decision
+   - the paths of the confirmed `PRD.md` and `ARCHITECTURE.md`
    - the target path `output/<slug>/docs/SECURITY.md`
    - `templates/security-template.md` as the structure to follow exactly
 2. The agent ties guidance to the confirmed stack specifically (the actual
@@ -34,10 +35,8 @@ that skill first instead of proceeding.
 
 ## Notes
 
-- This can run in parallel with `prd-writer`, `architecture-writer`,
-  `design-writer`, `rules-writer`, and `best-practices-writer` — all six only
-  need the confirmed
-  discovery summary + stack, not each other's output.
+- This runs in the second wave, in parallel with `design-writer`,
+  `rules-writer`, and `best-practices-writer`.
 - This is a security-adjacent document. The agent is expected to label
   guidance as industry best practice where it hasn't been checked against
   an internal standard — see `standards-keeper.md` for the exact framing.

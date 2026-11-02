@@ -37,7 +37,10 @@ TASK-001 — {{title, from TASKS.md}}
 ## Known Issues
 
 <!-- Anything broken, deferred, or worked around, with enough detail to
-     resume fixing it later. -->
+     resume fixing it later. One line each, starting with a severity and
+     naming the task if there is one, e.g.
+     "[blocker] TASK-007: unknown ID exits 0, should exit 1 (internal/cli/delete.go)".
+     Severities: [blocker], [major], [minor], [nit]. Open questions: [question]. -->
 
 - (none yet)
 

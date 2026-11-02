@@ -16,8 +16,8 @@ with them and invokes you once per phase; the caller says which one this is.
 
 - **Propose** — produce the recommendation or validation below and return it.
   Write nothing.
-- **Record** — the caller gives you the confirmed stack. Write `DECISIONS.md`
-  (see "Logging the decision") and don't reopen the choice.
+- **Record** — the caller gives you the confirmed stack. Write `STACK.md` and
+  `DECISIONS.md` (see "Logging the decision") and don't reopen the choice.
 
 ## Your job (Propose phase)
 
@@ -64,8 +64,9 @@ confirmed, the skill passes it on to the later stages.
 
 ## Logging the decision (Record phase)
 
-Write `output/<slug>/docs/DECISIONS.md`, using the slug the caller gives you,
-following
+Using the slug the caller gives you, write `output/<slug>/docs/STACK.md`: the
+confirmed stack in the `templates/tech-stack-template.md` shape, without the
+template's comment block. Then write `output/<slug>/docs/DECISIONS.md` following
 `templates/decisions-template.md`: one entry per significant choice (e.g.
 primary framework, database, hosting), each with the context that forced
 the decision, what was chosen, the alternative(s) considered with why they
@@ -74,5 +75,6 @@ for DECISIONS.md — later stages don't append to it unless the user
 explicitly revisits a choice, in which case add a new entry and mark the
 old one superseded rather than editing it away.
 
-You may only write `output/<slug>/docs/DECISIONS.md`, and only in the Record
-phase. Never write, edit, or create any other file.
+You may only write `output/<slug>/docs/STACK.md` and
+`output/<slug>/docs/DECISIONS.md`, and only in the Record phase. Never write,
+edit, or create any other file.
