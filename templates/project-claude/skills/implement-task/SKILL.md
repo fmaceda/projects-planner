@@ -3,7 +3,7 @@ name: implement-task
 description: Implement one task from docs/TASKS.md within its approved scope, with tests, or fix what a failed /validate-task found. Stops short of marking the task complete; /validate-task does that.
 argument-hint: "[TASK-ID]  (default: Current Task in docs/MEMORY.md)"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Edit, Write, Bash(git status:*), Bash(git diff:*), Bash(git log:*)
+allowed-tools: Read, Grep, Glob, Edit, Write, Bash(git status *), Bash(git diff *), Bash(git log *), PowerShell(git status *), PowerShell(git diff *), PowerShell(git log *)
 ---
 
 Implement a task. Arguments: `$ARGUMENTS`

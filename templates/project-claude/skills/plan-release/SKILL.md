@@ -3,7 +3,7 @@ name: plan-release
 description: Have the Release Manager and Product Owner scope a release — all requirements and tasks — or check whether the project is ready to cut one. Writes docs/releases/<version>.md and adds the release's tasks to docs/TASKS.md and its test checklists to docs/TEST_PLAN.md after the user approves the scope.
 argument-hint: "[version | check]  (default: propose the next release; 'check' = is the planned release ready to cut?)"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Edit, Write, Task, Bash(git log:*), Bash(git status:*), Bash(git tag:*)
+allowed-tools: Read, Grep, Glob, Edit, Write, Task, Bash(git log *), Bash(git status *), Bash(git tag -l *), PowerShell(git log *), PowerShell(git status *), PowerShell(git tag -l *)
 ---
 
 Plan a release, or check readiness. Arguments: `$ARGUMENTS`

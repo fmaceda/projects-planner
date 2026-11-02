@@ -3,7 +3,7 @@ name: write-tests
 description: Ask the QA engineer to write unit, integration, and/or end-to-end tests for a task, feature, or file — designed from the docs, written in the project's test framework, run, and any real defects reported.
 argument-hint: "[TASK-ID | feature | path] [unit|integration|e2e|all]  (default: Current Task, all relevant levels)"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Edit, Task, Bash(git status:*), Bash(git diff:*), Bash(git log:*)
+allowed-tools: Read, Grep, Glob, Edit, Task, Bash(git status *), Bash(git diff *), Bash(git log *), PowerShell(git status *), PowerShell(git diff *), PowerShell(git log *)
 ---
 
 Have QA write tests. Arguments: `$ARGUMENTS`

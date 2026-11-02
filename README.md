@@ -67,7 +67,9 @@ output/<project>/
 ```
 
 If you scaffold, copy `output/<project>/` (including `.git/` and `.claude/`) to
-where you keep your projects, open Claude Code there, and use:
+where you keep your projects, open Claude Code there, and accept the workspace
+trust prompt. Until you do, its `settings.json` won't pre-approve test and lint
+commands. Then use:
 
 - `/next-tasks [N | TASK-ID]` — turn the next tasks in `docs/TASKS.md` into
   user stories with acceptance criteria.

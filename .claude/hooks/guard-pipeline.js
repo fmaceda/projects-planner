@@ -54,7 +54,10 @@ const SCAFFOLDER_BASH = [
   /^find\b(?!.*(-delete|-exec|-ok))/,
   /^gofmt -l\b/,
   /^true$/,
+  // The same inspection commands under their PowerShell names.
+  /^(Get-ChildItem|Get-Content|Get-Location|Select-String|Test-Path|Set-Location|Measure-Object|Select-Object|Sort-Object)\b/i,
 ];
+const SHELL_TOOLS = ['Bash', 'PowerShell'];
 
 function deny(reason) {
   process.stdout.write(
@@ -87,7 +90,7 @@ function requirePrereqs(needed, confirmed, target) {
 }
 
 function checkScaffolderBash(command) {
-  const withoutSafeRedirects = command.replace(/2>\s*\/dev\/null|2>&1/g, '');
+  const withoutSafeRedirects = command.replace(/2>\s*(\/dev\/null|\$null)|2>&1/g, '');
   if (/[>`]|\$\(/.test(withoutSafeRedirects)) {
     deny('the scaffolder can only run plain commands: no redirects or command substitution. Use Write for files.');
   }
@@ -149,7 +152,7 @@ function main() {
   const cwd = input.cwd || process.cwd();
   const projectDir = process.env.CLAUDE_PROJECT_DIR || cwd;
 
-  if (tool === 'Bash') {
+  if (SHELL_TOOLS.includes(tool)) {
     if (agent === SCAFFOLDER) checkScaffolderBash(String(toolInput.command || ''));
     return;
   }

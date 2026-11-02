@@ -3,7 +3,7 @@ name: validate-task
 description: Validate the work done for a task — acceptance criteria, tests/lint, and code review against docs/BEST_PRACTICES.md
 argument-hint: "[TASK-ID]  (default: Current Task in docs/MEMORY.md)"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Edit, Task, Bash(git status:*), Bash(git diff:*), Bash(git log:*)
+allowed-tools: Read, Grep, Glob, Edit, Task, Bash(git status *), Bash(git diff *), Bash(git log *), PowerShell(git status *), PowerShell(git diff *), PowerShell(git log *)
 ---
 
 Validate the implementation of a task. Arguments: `$ARGUMENTS`

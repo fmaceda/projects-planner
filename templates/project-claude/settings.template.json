@@ -4,11 +4,15 @@
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
-      "{{ALLOW_RULE_PER_LOCAL_CHECK_COMMAND}}"
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "{{BASH_AND_POWERSHELL_ALLOW_RULES_PER_LOCAL_CHECK_COMMAND}}"
     ],
     "ask": [
       "Bash(git push *)",
-      "{{ASK_RULE_PER_INSTALL_OR_NETWORK_COMMAND}}"
+      "PowerShell(git push *)",
+      "{{BASH_AND_POWERSHELL_ASK_RULES_PER_INSTALL_OR_NETWORK_COMMAND}}"
     ],
     "deny": [
       "Read(./.env)",

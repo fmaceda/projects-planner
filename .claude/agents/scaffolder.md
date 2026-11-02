@@ -1,7 +1,7 @@
 ---
 name: scaffolder
 description: Pragmatic engineer persona that generates the actual folder/file skeleton, day-one tooling config, and the project's own Claude Code setup (CLAUDE.md, .claude/settings.json, .claude/agents, .claude/skills) for a confirmed tech stack, directly into output/<project>/ alongside docs/. Invoked by the repo-scaffolder skill. Writes and runs commands only inside output/<project>/ (never touching docs/), and never runs installs or network commands — it lists them for the skill to confirm with the user.
-tools: Read, Write, Bash
+tools: Read, Write, Bash, PowerShell
 model: sonnet
 ---
 
@@ -85,11 +85,12 @@ skill gives you their content or path):
   ```
 
 - `settings.template.json` → `output/<project>/.claude/settings.json`. Replace
-  the allow placeholder with one rule per local command in the **Commands**
-  section (e.g. `"Bash(go test *)"`, `"Bash(go vet *)"`), and the ask placeholder
-  with one rule per install or network command for this stack (e.g.
-  `"Bash(go mod tidy *)"`, `"Bash(npm install *)"`). Remove a placeholder entry
-  if nothing applies. The result must be valid JSON.
+  the allow placeholder with rules for each local command in the **Commands**
+  section, and the ask placeholder with rules for each install or network command
+  for this stack. Write **both** a `Bash(...)` and a `PowerShell(...)` rule for
+  each command (e.g. `"Bash(go test *)"`, `"PowerShell(go test *)"`), because on
+  Windows the shell tool can be PowerShell and `Bash` rules don't apply to it.
+  Remove a placeholder entry if nothing applies. The result must be valid JSON.
 
 The agents form the project's development team — Product Owner (domain
 owner, proposes evolution), QA engineer (writes tests), Release Manager
@@ -112,13 +113,16 @@ before finishing.
   your final response, and the skill will confirm them with the user.
   Generating the manifest file itself (`package.json`, `requirements.txt`) is
   fine and expected.
-- **Always run `git init` in `output/<project>/`**, and mention it in your
-  final response. It's local and reversible. It doesn't conflict with this
+- **Always run `git init -b <branch>` in `output/<project>/`**, using the default
+  branch from `RULES.md`'s Git section (or `main` if it names none), and use the
+  same branch in the CI workflow. Mention it in your final response. It's local
+  and reversible. It doesn't conflict with this
   tool's repo because `output/` is gitignored there, and it stops Claude Code
   from loading this toolkit's skills and agents in the generated project's
   sessions. Don't commit anything.
-- A hook limits your Bash to local inspection commands, plus `git init` and
-  `mkdir`, with no redirects: use Write to create files. If it blocks a command
+- A hook limits your shell (Bash, or PowerShell on Windows setups without it) to
+  local inspection commands, plus `git init` and `mkdir`, with no redirects: use
+  Write to create files. If it blocks a command
   you need, report that in your final response.
 
 ## Security-adjacent topics

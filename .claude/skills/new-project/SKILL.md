@@ -128,7 +128,8 @@ Created in output/<slug>/:
 ```
 
 If scaffolded, tell them to copy `output/<slug>/` (including its `.git/` and
-`.claude/`) to wherever they keep their projects, open Claude Code there, and
+`.claude/`) to wherever they keep their projects, open Claude Code there, accept
+the workspace trust prompt so `settings.json` can pre-approve its checks, and
 start with `/next-tasks`. Mention that opening it in place also works, because
 the generated local setting excludes this toolkit's `CLAUDE.md`.
 

@@ -3,7 +3,7 @@ name: suggest-features
 description: Ask the Product Owner for suggestions on how the product should evolve — new features, improvements to what's built, gaps — then decide which to pursue. Accepted ones are recorded as requirements in docs/BACKLOG.md.
 argument-hint: "[optional focus, e.g. 'dashboard' or 'onboarding']"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Edit, Write, Task, Bash(git log:*), Bash(git status:*)
+allowed-tools: Read, Grep, Glob, Edit, Write, Task, Bash(git log *), Bash(git status *), PowerShell(git log *), PowerShell(git status *)
 ---
 
 Get evolution suggestions from the Product Owner and decide what to pursue.
