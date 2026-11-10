@@ -75,7 +75,7 @@ and dumps everything at the end.
    the project's own Claude setup: `CLAUDE.md`, `.claude/settings.json`,
    `.claude/agents/` (a dev team — Product Owner, QA engineer, Release Manager,
    story writer, code reviewer), and `.claude/skills/` (`/next-tasks`,
-   `/implement-task`, `/validate-task`, `/ask-stakeholder`, `/suggest-features`,
+   `/implement-task`, `/guide-task`, `/validate-task`, `/ask-stakeholder`, `/suggest-features`,
    `/write-tests`, `/plan-release`), plus a seeded `docs/BACKLOG.md`. The project gets its own
    git repository and a local setting that keeps this toolkit's `CLAUDE.md`
    out of its sessions. Show the user the resulting tree and any manual next

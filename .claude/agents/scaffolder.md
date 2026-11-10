@@ -26,8 +26,8 @@ output/<project>/
 ├── .git/                 ← the project's own repository
 ├── .claude/
 │   ├── agents/           ← the dev team: story-writer, code-reviewer, product-owner, qa-engineer, release-manager
-│   ├── skills/           ← next-tasks, implement-task, validate-task, ask-stakeholder,
-│   │                        suggest-features, write-tests, plan-release
+│   ├── skills/           ← next-tasks, implement-task, guide-task, validate-task,
+│   │                        ask-stakeholder, suggest-features, write-tests, plan-release
 │   ├── settings.json     ← committed; allows local checks, asks before installs
 │   └── settings.local.json ← gitignored; excludes the toolkit's CLAUDE.md
 ├── README.md, .gitignore, manifests, CI config

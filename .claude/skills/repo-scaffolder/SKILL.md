@@ -55,7 +55,7 @@ until it's there.
    check commands and asks before installs and pushes, `.claude/agents/`
    (`story-writer`, `code-reviewer`, `product-owner`, `qa-engineer`,
    `release-manager` — the project's development team), and `.claude/skills/`
-   (`next-tasks`, `implement-task`, `validate-task`, `ask-stakeholder`,
+   (`next-tasks`, `implement-task`, `guide-task`, `validate-task`, `ask-stakeholder`,
    `suggest-features`, `write-tests`, `plan-release`). It also runs `git init` in `output/<slug>/` and writes a
    gitignored `.claude/settings.local.json` that excludes this toolkit's
    `CLAUDE.md`, so the generated project's sessions don't load it, or this

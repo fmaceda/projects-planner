@@ -58,9 +58,9 @@ output/<project>/
 ├── .claude/
 │   ├── agents/           # dev team: story-writer, code-reviewer, product-owner,
 │   │                     #   qa-engineer, release-manager
-│   ├── skills/           # /next-tasks, /implement-task, /validate-task,
-│   │                     #   /ask-stakeholder, /suggest-features, /write-tests,
-│   │                     #   /plan-release
+│   ├── skills/           # /next-tasks, /implement-task, /guide-task,
+│   │                     #   /validate-task, /ask-stakeholder, /suggest-features,
+│   │                     #   /write-tests, /plan-release
 │   └── settings.json     # allows local checks; asks before installs and pushes
 ├── README.md, .gitignore, manifests, CI
 └── <source folders>      # layout matches ARCHITECTURE.md
@@ -75,6 +75,8 @@ commands. Then use:
   user stories with acceptance criteria.
 - `/implement-task [TASK-ID]` — build one task with its tests, or fix what a
   failed validation found.
+- `/guide-task [TASK-ID]` — write one task yourself: Claude breaks it into small
+  steps, reviews each one, and gives hints, but never edits the code.
 - `/validate-task [TASK-ID]` — check a task's work: acceptance criteria,
   tests/lint, and a code review against `docs/BEST_PRACTICES.md`.
 - `/ask-stakeholder <question>` — ask the Product Owner a domain question;

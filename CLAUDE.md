@@ -91,8 +91,8 @@ be copied out once reviewed, not committed in this repo. `MEMORY.md` is the file
 meant to keep changing after generation; it's only seeded here.
 
 The project's Claude setup is built from `templates/project-claude/`. Its everyday
-loop is `/next-tasks`, `/implement-task`, `/validate-task`. `PRD.md` stays the MVP
-baseline; `/suggest-features` and `/plan-release` handle what comes after.
+loop is `/next-tasks`, `/implement-task` (or `/guide-task`, where the user writes
+the code and Claude coaches), `/validate-task`. `PRD.md` stays the MVP baseline; `/suggest-features` and `/plan-release` handle what comes after.
 Read-only agents there have no Bash; their skills pass in any git output they need.
 
 Each scaffolded project gets its own `git init` and a gitignored
